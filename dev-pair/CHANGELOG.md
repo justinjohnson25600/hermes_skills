@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.17 — 2026-11-15
+- SKILL.md synced from the honed live copy.
+
 ## 1.2.14 — 2026-11-02
 - SKILL.md synced from honed live copy on hermes-dev.
 
@@ -7,7 +10,7 @@
 - Honed live guidance landed (SKILL.md resync from hermes-dev).
 
 ## 1.2.9 — honed live guidance landed (sequential co-development chains) (2026-10-30)
-- SKILL.md synced from the honed live copy on hermes-dev (mac-mini).
+- SKILL.md synced from the honed live copy on hermes-dev (the controller box).
  — dev-pair
 
 Semver, newest first. Patch increments (+0.0.1) per published change.
@@ -783,7 +786,7 @@ costs money in practice.
   checks and told users to hand-edit the `REVIEWERS` dict (superseded by
   `config.json`, which survives upgrades); the README hardcoded
   `~/.hermes/devpair/sessions` despite 1.1.4 making the home portable; the live
-  mac-mini SKILL.md was stamped 1.1.5 while still carrying the removed
+  the controller box SKILL.md was stamped 1.1.5 while still carrying the removed
   "call proactively" text. `.pytest_cache/` added to `.gitignore`.
 - **Post-release review by GPT-5.6 Luna (the tool reviewing itself) found three
   more defects, all reproduced before fixing:**

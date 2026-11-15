@@ -2,8 +2,8 @@
 """Collect skill edits made on a remote agent and land them in this repo.
 
     python3 contribute.py --scan                    # what differs, everywhere
-    python3 contribute.py --from hermes-windows     # pull that box's changes in
-    python3 contribute.py --from gmtek-m8 dev-pair  # just one skill
+    python3 contribute.py --from windows-node-a     # pull that box's changes in
+    python3 contribute.py --from windows-node-b dev-pair  # just one skill
 
 The fleet is deploy-one-way by default: `deploy.py` overwrites a box's copy with
 the repo's, so an edit made on a worker is destroyed by the next deploy. This is

@@ -2,7 +2,7 @@
   "experiment": "02-parallel-manifest-verify",
   "at": "2026-11-02T21:35:24+00:00",
   "intent": "# Experiment: parallelize the weekly full manifest verification",
-  "owner": "hermes-dev ops scripts (mac-mini; apply locally, not fleet-managed)",
+  "owner": "hermes-dev ops scripts (the controller box; apply locally, not fleet-managed)",
   "runs": 3,
   "baseline": [
     {

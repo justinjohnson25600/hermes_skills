@@ -1,6 +1,6 @@
 {
     "name": "estate-experiments",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "category": "software-development",
     "description": "Baseline-vs-trial experiment harness with keep/discard receipts for anything that runs repeatedly.",
     "skill_files": [

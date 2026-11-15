@@ -19,4 +19,4 @@ Parallel reads on one slow USB spindle can thrash seeks and make it *slower*; th
 exactly what the interleaved/noise-aware verdict will catch (discard, no harm done).
 Read-only: no writes to the USB set in either arm.
 
-owner: hermes-dev ops scripts (mac-mini; apply locally, not fleet-managed)
+owner: hermes-dev ops scripts (the controller box; apply locally, not fleet-managed)

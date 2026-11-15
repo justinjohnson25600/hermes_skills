@@ -2,7 +2,7 @@
 
 PubMed sweep driven by client case files' flagged markers. New-items-only digests,
 honest-unknown source handling, silent (`{"wakeAgent": false}`) when nothing new.
-Built for Theorem Metabolic; `CLIENTS_ROOT` points it at any client's case directory.
+Built for one metabolic-health practice (name withheld); `CLIENTS_ROOT` points it at any client's case directory.
 
 ## Install
 
@@ -16,5 +16,5 @@ python3 install.py client-literature-monitor
 3. Create the weekly cron job with the prompt from
    `scripts/cron_prompt_template.md`, `--script <filename>`, `--deliver local`.
 
-Version 0.2.1 — 2026-10-30: first release, extracted from the Theorem Metabolic
-deployment on mac-mini (cron 66d996ed2a04).
+Version 0.2.2 — 2026-10-30: first release, extracted from that practice's
+deployment on the controller box (the weekly cron job).

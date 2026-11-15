@@ -1,6 +1,6 @@
 {
     "name": "dev-pair",
-    "version": "1.2.14",
+    "version": "1.2.17",
     "category": "software-development",
     "description": "Second-opinion critique/review from a different LLM.",
     "state_dir": "devpair",

@@ -23,7 +23,7 @@ from pathlib import Path
 
 BASE = Path(os.environ.get("LOCALAPPDATA", "")) / "hermes"
 SKILL_REL = Path("skills") / "software-development" / "quality-guard"
-PROFILES = ("g0ksc", "hermesdev", "bloods", "critic")
+PROFILES = ("profile-a", "profile-b", "profile-c", "profile-d")  # set these to the profiles this box actually carries
 
 #: (label, predicate, why it matters)
 CONTENT_CHECKS = (

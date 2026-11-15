@@ -59,8 +59,8 @@ def http_json(url: str, retries: int = 3) -> dict:
             raise
 
 DEFAULT_CONFIG = {
-    "clients_root": "~/Documents/Theorem Metabolic/clients",
-    "state_file": "~/Documents/Theorem Metabolic/theorem-literature-state.json",
+    "clients_root": "~/Documents/<client-business>/clients",
+    "state_file": "~/Documents/<client-business>/literature-state.json",
     "window_days": 30,
     "retmax": 15,
     "page_cap": 200,

@@ -1,9 +1,9 @@
 ---
 name: client-literature-monitor
-version: 0.2.1
+version: 0.2.2
 author: justin
 license: MIT
-description: Use when a business client's case files (flagged analytes, topics, keywords) should drive a recurring literature sweep — PubMed per client, new-items-only digests, silent when nothing new. Built for Theorem Metabolic; generalisable to any client with structured case data.
+description: Use when a business client's case files (flagged analytes, topics, keywords) should drive a recurring literature sweep — PubMed per client, new-items-only digests, silent when nothing new. Built for one metabolic-health practice (name withheld); generalisable to any client with structured case data.
 metadata:
   hermes:
     tags: [literature, pubmed, monitoring, client-automation, cron]
@@ -55,6 +55,6 @@ hermes cron add "30 7 * * 1" "<curation prompt — see scripts/cron_prompt_templ
 
 ## Reference deployment
 
-Theorem Metabolic on mac-mini: cron `66d996ed2a04`, Mondays 07:30, digests to
-justin@ascend-ai.co.uk. First sweep found 15 relevant papers for the first client's
+a metabolic-health client (name withheld) on the controller box; the weekly cron job (Mondays 07:30) digests to
+the owner's digest address (configured in cron, not in this repo). First sweep found 15 relevant papers for the first client's
 flagged analyte; subsequent runs silent until new publications land.

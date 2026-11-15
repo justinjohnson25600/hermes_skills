@@ -52,7 +52,7 @@ def main() -> int:
         (exp / "intent.md").write_text("# t\nimprove x\n")
         # A deterministic score, not wall time: the probe proves the harness path (arms under
         # bash, guard, metric parse, verdict), not that this machine is quiet. A 0.25s sleep gap
-        # was swamped by Git-for-Windows bash start-up jitter (jj-amd 2026-11-05: spread 0.296s
+        # was swamped by Git-for-Windows bash start-up jitter (windows-node-c 2026-11-05: spread 0.296s
         # > margin 0.242s -> "within noise"), failing a correct install.
         (exp / "baseline.sh").write_text('#!/usr/bin/env bash\necho "WORK_DONE n=10"\necho "SCORE 10"\n')
         (exp / "trial.sh").write_text('#!/usr/bin/env bash\necho "WORK_DONE n=10"\necho "SCORE 1"\n')

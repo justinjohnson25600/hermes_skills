@@ -20,7 +20,7 @@ byte changes, the manifest no longer matches reality only if the USB set was rew
 with the same manifest, which the daily backup never does (each set is timestamped).
 Cache lives beside the watcher state (Application Support), not on the USB drive.
 
-owner: hermes-dev ops scripts (mac-mini; apply locally, not fleet-managed)
+owner: hermes-dev ops scripts (the controller box; apply locally, not fleet-managed)
 
 ## Guard (v0.2)
 Each arm must still run the full morning check and emit its JSON verdict block

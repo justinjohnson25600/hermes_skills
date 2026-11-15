@@ -2,7 +2,7 @@
   "experiment": "01-dr-backup-manifest-cache",
   "at": "2026-10-31T11:50:34+00:00",
   "intent": "# Experiment: cache the DR-backup manifest verification",
-  "owner": "hermes-dev ops scripts (mac-mini; apply locally, not fleet-managed)",
+  "owner": "hermes-dev ops scripts (the controller box; apply locally, not fleet-managed)",
   "runs": 3,
   "baseline": [
     {

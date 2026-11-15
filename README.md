@@ -8,12 +8,12 @@ Each folder is one installable skill: a `SKILL.md` (frontmatter + instructions t
 
 | Skill | Version | What it does |
 |---|---|---|
-| [dev-pair](dev-pair/) | 1.2.14 | Second-opinion code review / critique from a *different* LLM than the one doing the work — supervisory pair-programming across model families. **User-invoked only** (ledger + daily cap enforce it); you choose the reviewing model |
+| [dev-pair](dev-pair/) | 1.2.17 | Second-opinion code review / critique from a *different* LLM than the one doing the work — supervisory pair-programming across model families. **User-invoked only** (ledger + daily cap enforce it); you choose the reviewing model |
 | [llm-council](llm-council/) | 1.0.3 | Multi-model council: independent opinions, anonymised peer review, chairman synthesis that keeps dissent. Ships the protocol plus patches for the `hermes-council` plugin runtime (opt-in strict protocol, egress redaction, stake-weighted flaws) |
 | [senior-dev-prompt](senior-dev-prompt/) | 0.0.6 | Turns a rough build request into a senior-developer brief: requirements, risk safeguards, checkable acceptance criteria and a workflow sized to the job (superpowers, GSD or inline steps). Optional review by other model families through dev-pair, and tool suggestions you choose to install. Writes the brief, never the build |
 | [verify-results](verify-results/) | 0.0.12 | Structured post-hoc critique of finished work — six passes producing labelled findings and an APPROVE / REVISE / DO NOT USE verdict. Runs inline, or routes to a different model via dev-pair |
-| [estate-experiments](estate-experiments/) | 0.3.2 |
-| [client-literature-monitor](client-literature-monitor/) | 0.2.1 | PubMed sweep per client case files' flagged markers; new-items-only digests, honest-unknown sources, silent when nothing new |
+| [estate-experiments](estate-experiments/) | 0.3.3 |
+| [client-literature-monitor](client-literature-monitor/) | 0.2.2 | PubMed sweep per client case files' flagged markers; new-items-only digests, honest-unknown sources, silent when nothing new |
  Baseline-vs-trial experiment harness with keep/discard receipts — measure before changing anything that runs repeatedly |
 | [quality-guard](quality-guard/) | 1.0.7 | Pre-delivery verification discipline: actual checks, safe holds and honest limits, with optional bounded record linting and execution receipts. A footer or passing helper is not readiness proof |
 | [failure-is-not-an-option](failure-is-not-an-option/) | 0.2.0 | Takes the negativity out of agents: assume it can be done, no excuses or premature blockers, change approach until it works, finish everything and prove it, never fake results or bypass security |
@@ -65,8 +65,7 @@ change:
 
 Set `enabled: false` with a `blocked_reason` for a machine that is known but not
 yet reachable; `--list` prints the reason so it stays visible instead of being
-quietly forgotten. Two boxes sit in that state today — `jj-hp-prodesk` and
-`jack-laptop` — both waiting on the mac's public key being authorised.
+quietly forgotten. Two boxes sat in that state at writing time — both waiting on the mac's public key being authorised.
 
 ### Before you publish a code change: run it on another platform
 
@@ -93,8 +92,8 @@ a worker is destroyed by the next delivery. `contribute.py` is the way back.
 
 ```bash
 python3 contribute.py --scan                     # what differs, on every agent
-python3 contribute.py --from hermes-windows      # show that box's changes
-python3 contribute.py --from hermes-windows --apply   # write them into the repo
+python3 contribute.py --from windows-node-a      # show that box's changes
+python3 contribute.py --from windows-node-a --apply   # write them into the repo
 ```
 
 `--apply` stages the files and stops — it never commits, never pushes, and never
