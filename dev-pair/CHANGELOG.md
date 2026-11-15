@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.18 — 2026-11-15
+- references/opus_bridge.py: mediated Anthropic reviewer backend honed on a Windows worker (key from ANTHROPIC_API_KEY at runtime, route receipt per call; never embedded). Landed so the held canonical copy can update.
+
 ## 1.2.17 — 2026-11-15
 - SKILL.md synced from the honed live copy.
 

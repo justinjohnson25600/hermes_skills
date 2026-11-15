@@ -1,7 +1,7 @@
 ---
 name: dev-pair
 description: "Second-opinion critique/review from a different LLM."
-version: 1.2.17
+version: 1.2.18
 author: Justin Johnson
 license: MIT
 platforms: [macos, linux, windows]
