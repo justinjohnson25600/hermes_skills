@@ -5,6 +5,7 @@ Semver, newest first. Patch increments (+0.0.1) per published change.
 ## 0.0.13 — 2026-11-26
 Consolidates field-tested guidance from the fleet. Unpublished field copies used the labels 0.0.13 and 0.0.14 for other text; copies are classified by published content, not label.
 
+- The Appendix's four subsections (sending the work out, reading the review, reconciling two verdicts, the honest limit) moved verbatim to `references/second-model-review.md`, with a pointer left in place: SKILL.md body back under the 24,000-character load budget (every line accounted for).
 - Description is one sentence of at most 60 characters (the skill index clips longer ones); the trigger text it carried moved into a `## When to Use` section, nothing dropped (Hermes skill linter).
 - **Evidence:** name the runtime a check ran on; keep supporting harnesses rerunnable; report ad-hoc checks as ad-hoc; visual or UI changes need a rendered artefact or an explicit "not possible".
 - **Verdicts:** split verdict for review or handoff records; a verdict binds to the exact bytes reviewed; applying some dispositions does not clear REVISE; state what the evidence did not cover, including checks that failed to run; fixes are applied at source and verified in the delivered bytes.

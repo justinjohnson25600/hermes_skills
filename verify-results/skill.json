@@ -9,6 +9,7 @@
         "references/check-discipline.md",
         "references/multi-reviewer-protocol.md",
         "references/routed-review-adjudication.md",
-        "scripts/verify-exists.sh"
+        "scripts/verify-exists.sh",
+        "references/second-model-review.md"
     ]
 }
