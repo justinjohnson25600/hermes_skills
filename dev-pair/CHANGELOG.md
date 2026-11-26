@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.19 — 2026-11-26
+- Gate fixes from field variants: the verdict parser tolerates Markdown emphasis markers (`**Verdict: SHIP**`), and scoped severity tags (`[BLOCKER: pilot]`, `[CRITICAL-x]`) count as blockers (plural `[BLOCKERS]` headings still do not).
+- `--dry-run --json` now emits one parseable JSON preflight object (driver, reviewer, independence, fallbacks, coverage, cap) instead of the human text header.
+- New `scripts/split_packet.py`: split a long document into cap-respecting devpair evidence parts (packed lines, section-boundary cuts) — honed on 6 copies in the field.
+- SKILL.md consolidated from honed field copies: standing-directive counts as asking; same launch env/cwd for dry run and paid call; followup loop-authority rules; named final decider; per-entry roster `reasoning`; probe every named reviewer slot before a paid panel; stale evidence bundles; session reviewer pinning after a failed run; ad-hoc `--with` has no fallback; run at the requested effort; verdict/severity formatting pitfalls; images→text dossiers; total-packet cap and excerpt splitting; wrapper/multi-line-flag dangers; subscription OAuth lanes.
+- references/field-notes.md: stderr session-id anchoring for direct seats, exit-nonzero-after-success recovery, scoped-tag/raw-text triage, plan-included probe signal, dry-run text-vs-JSON history.
+
 ## 1.2.18 — 2026-11-15
 - references/opus_bridge.py: mediated Anthropic reviewer backend honed on a Windows worker (key from ANTHROPIC_API_KEY at runtime, route receipt per call; never embedded). Landed so the held canonical copy can update.
 

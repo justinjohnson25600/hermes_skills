@@ -1,6 +1,6 @@
 {
     "name": "dev-pair",
-    "version": "1.2.18",
+    "version": "1.2.19",
     "category": "software-development",
     "description": "Second-opinion critique/review from a different LLM.",
     "state_dir": "devpair",
@@ -8,7 +8,8 @@
     "entrypoint": "devpair.py",
     "files": [
         "devpair.py",
-        "test_devpair.py"
+        "test_devpair.py",
+        "scripts/split_packet.py"
     ],
     "verify": "test_devpair.py",
     "needs_reviewer_config": true,

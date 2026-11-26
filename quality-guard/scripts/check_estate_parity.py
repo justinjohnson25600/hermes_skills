@@ -27,8 +27,8 @@ PROFILES = ("profile-a", "profile-b", "profile-c", "profile-d")  # set these to 
 
 #: (label, predicate, why it matters)
 CONTENT_CHECKS = (
-    ("version 1.0.2",
-     lambda t: bool(re.search(r"^version:\s*1\.0\.2", t, re.M)),
+    ("version 1.0.8",
+     lambda t: bool(re.search(r"^version:\s*1\.0\.17", t, re.M)),
      "version field missing or stale"),
     ("destructive-action row",
      lambda t: "Destructive system action" in t,

@@ -1,6 +1,6 @@
 ---
 name: quality-guard
-version: 1.0.7
+version: 1.0.8
 platforms: [macos, windows, linux]
 description: Use before delivering deployable or relied-upon work.
 ---
@@ -53,20 +53,53 @@ The core of the skill. For each claim type in the deliverable, take the action �
 
 Anything invented to fill a gap — a plausible figure, a remembered API signature, an unfetched citation — fails the gate.
 
-**Bind lint claims to the exact invocation.** Record the executable, working directory and configuration/rule scope. A correctness-only `--isolated --select E9,F` pass is not a full inherited-rule pass. Compare baseline and candidate with the same command before attributing findings, then fix the agreed scope without narrowing load-bearing fail-closed handlers merely to appease a style rule. Prefer specific, justified annotations for intentional safety boundaries over global ignores.
+**Bind lint claims to the exact invocation.** Record the executable, working directory and configuration/rule scope. A correctness-only `--isolated --select E9,F` pass is not a full inherited-rule pass. Compare baseline and candidate with the same command before attributing findings, then fix the agreed scope without narrowing load-bearing fail-closed handlers merely to appease a style rule. Prefer specific, justified annotations for intentional safety boundaries over global ignores. Chain required checks with `&&` or collect and assert every exit code; a later passing command must not mask an earlier linter or test failure.
 
-**Bind test claims to exact scope and bytes.** Record the tested revision, commands, excluded maintained files and replaced runtime boundaries. Report primary tests, subtests and skips separately; a regression run excluding pending lifecycle modules is not a whole-suite pass. Quote a runner's final counts and duration from its actual stdout log, not by rounding or reconstructing them from JUnit suite attributes, which measure a different interval and may include subtests. Preserve a passing frozen revision before introducing the next failing contract, and label its result as that baseline rather than current in-flight green. Keep native fixture, shipped-adapter, package and installed-application acceptance as separate verdicts so a component pass cannot silently authorise deployment.
+**Check nested results before reporting persistence.** Inspect each underlying write or tool result before setting a saved/completed flag or printing a success summary: a batch helper can exit successfully while individual calls return errors. Keep the checkpoint unsaved until its write is confirmed. If a whole-file write is refused, reload the exact target and preserve current fields, then use a targeted patch for a narrow change rather than repeatedly attempting an unchanged replacement. Carry any unresolved persistence failure into the handover instead of reporting intended state as saved state.
+
+**Bind test claims to exact scope and bytes.** Record the tested revision, commands, excluded maintained files and replaced runtime boundaries. Report primary tests, subtests and skips separately; a regression run excluding pending lifecycle modules is not a whole-suite pass. Quote a runner's final counts and duration from its actual stdout log, not by rounding or reconstructing them from JUnit suite attributes, which measure a different interval and may include subtests. Count completed browser stages separately from independent workflows and whole-script passes. Preserve a passing frozen revision before introducing the next failing contract, and label its result as that baseline rather than current in-flight green. Keep native fixture, shipped-adapter, package and installed-application acceptance as separate verdicts so a component pass cannot silently authorise deployment.
+
+**Fix-forward resets all proof to zero.** Any source or test change made after a run invalidates every verdict that run produced — regression results, cross-platform proof and independent review bind to the tested bytes, not to "the candidate" as an object. After the last change, re-hash the artefact and re-issue each outstanding proof against the new hash; a verification summary carrying superseded verdicts is itself a false claim.
 
 **Execute code hidden behind mocks.** When tests replace subprocess or native-exchange calls, separately execute the exact shipped helper program with only its external boundary intercepted; mocked success does not exercise its escaping, framing, parsing or output. Follow the cross-process helper recipe in `references/verification-actions.md` before relying on that boundary.
 
+**For unpacked renderer updates, compare both complete member inventories.** Iterate the union of the original and updated archives, including newly named assets and deletions; an installer iterating only original members can pass its own rollback test yet deliver an unusable UI. Run the shipping target builder through a real file transaction and independently parse the archive and verify unpacked content before apply, after apply and after rollback.
+
 **Audit the assertions before trusting green.** Replace tautologies with observable behaviour. When an authorised feature deliberately supersedes a test's method-absence or internal-object-shape expectation, have the controller update that expectation into an equivalent or stronger behavioural safety contract, record the scope change, and rerun it plus the full suite. Preserve permission and no-effect refusals; do not let an implementer silently edit protected tests or exclude the conflict to manufacture green.
+
+**Validate the probe before blaming the boundary.** Compare HTTP header names case-insensitively, even when a helper returns a plain case-sensitive dictionary; preserve credential and signed-payload values exactly. Pair an absence or refusal assertion with a positive control at the same protocol layer. If the assertion itself is wrong, classify the result as an invalid probe rather than an application defect; a corrected probe that did not execute supplies no new verification.
+
+**Parse full source, not a tool's shortened display.** Read the complete local file or Git blob inside the subprocess and return a compact analysis result. Terminal output may contain only a head/tail window: feeding that display to an AST or JSON parser can manufacture a syntax error in valid source. If transport output was truncated, check the original bytes before attributing the parse failure to the code.
+
+**Repair generated artefacts at their producer.** Regenerate the checked-in output after changing its generator; prove both byte equality and the formatting guard. Trimming only the output can fix lint while breaking the generator's own consistency check.
+
+**Mutate the representation the guard actually consumes.** Assert that a negative control changes a rendered or otherwise consumed field, not just arbitrary source bytes. Keep an unrelated-field positive control green; a generator may correctly omit that field, making an expected refusal a false alarm.
+
+**Treat tool timeouts as unknown execution status.** Check the process and native receipt before retrying. A requested timeout can exceed the transport's actual deadline. Use a tracked, bounded background job for longer gates, verify its exact revision at startup and preserve the interrupted attempt; never turn interruption into a test verdict.
+
+**Adjudicate a completed test run like a measurement, not a message.** A completion notification or wrapper exit proves only that the driver finished. For native unittest identity matching, count-floor reconciliation against a measured baseline, background-suite adjudication from the run's native receipt, executor-model attribution from recorded identity, duplicate completion-callback reconciliation and scratch-namespace isolation before parallel runs, use **Test-run adjudication** in [Verification actions](references/verification-actions.md).
+
+**Prove a write's postcondition, not merely absence of an exception.** Inject an ignored/no-op update and a success-shaped helper return without an actual change, as well as a raised failure, then read the intended state back inside the same transaction before acknowledging or removing its guard; otherwise a command can report success and make later evidence falsely verify the untouched claim.
+
+**Compute identity assertions independently.** Compare the stored identity with a full digest calculated directly from the original bytes, not with the production hash helper: the helper and test may both truncate and still label the result "full". Assert the promised width and exact digest; keep legacy short identities distinct and fail closed rather than padding or treating prefix equality as full identity.
+
+For durable stores and shared notices — authoritative-insert read-back with provenance links, spool/journal parity before closing a pending notice, acknowledgement bound to the exact version and notice generation it closed — use **Durable stores and acknowledgements** in [Verification actions](references/verification-actions.md).
+
+## Approved branding and theme assets
+
+1. **Establish approved masters before editing.** Use the operator's supplied or explicitly confirmed brand artwork. An official website is a discovery source, not proof that its logo is the approved product identity.
+2. **Preserve the artwork and its theme variants.** Keep transparent masters unchanged unless transformation is authorised. Use supplied light/dark variants as authored; if one is pending, use the approved artwork on a readable backing and identify that fallback. Do not fabricate a missing variant by inversion or recolouring.
+3. **Keep the correction scoped and licensed.** Read the pinned component's branding licence before promising white-labelling; a new product name does not grant permission to remove upstream identifiers. Check applicable user thresholds and deployment/distribution scope rather than assuming separate client installations create an exemption. Preserve client overrides, required footers and licence notices; replacing the product default does not authorise resetting client branding or building the next functional phase.
+4. **Verify identity and presentation separately.** Check the actual served image against the independently recorded approved-file hash, then inspect rendered themes and mobile views. A matching URL or successful build proves neither identity nor legibility.
+
+For the ordered asset-replacement and persisted-theme checks, use **Branding assets and theme variants** in [Verification actions](references/verification-actions.md).
 
 ## Deployed-code acceptance
 
 1. **For host extensions, verify the real boundary before live activation.** Exercise native callbacks and marshalling in an isolated process, then click the actual host control and inspect the populated UI. Managed calls, parsed Ribbon XML and successful registration are different evidence layers, not substitutes for host acceptance. Use [Desktop integration verification](references/desktop-integration-verification.md) for Office/COM, Word editing and account-authorisation depth.
 2. **Test preservation, not merely successful writes.** For shared settings, reproduce two independently loaded snapshots racing with account addition, deletion, credential rotation and token refresh; a decryptable atomic file can still contain a lost update.
 3. **Gate the package and the Git index separately.** Publish only an exact allow-listed archive after temporary-archive read-back, and inspect the staged source tree for retained test builds, encrypted stores and credentials. Encryption does not make account data distributable or committable.
-4. **Bind release claims to exact bytes.** Freeze the verified artefact, compare the installed and packaged hashes, and keep later test rebuilds from silently replacing the release candidate. For transactional installation, packaging and frozen-build checks, use [Verification actions](references/verification-actions.md).
+4. **Bind release claims to exact bytes.** Before crediting a test to a release, compare sorted `relative path → SHA-256` maps of the tested runtime and the final package across all source and delivered payload roots, including generated and bundled copies. Packaging can change a copy without changing the authored patch. If a path is added, missing or different, keep the pass with the tested build and rerun the affected behavioural checks on the frozen final bytes. Compare installation against that package separately. For transactional installation, packaging and frozen-build checks, use [Verification actions](references/verification-actions.md).
 
 ## Escalation ladder
 
@@ -81,15 +114,15 @@ When a check fails, escalate in this order. Do not skip steps and do not stall o
 
 ## Verification footer
 
-**Language check (mandatory, all tiers):** every reply and every client-facing artefact is British English throughout — interim tool commentary included. A model may drift interim narration to another language in long sessions; that drift is a defect: detect it, revert immediately, and continue in English.
+**Language check (mandatory, all tiers):** every reply and every client-facing artefact is British English throughout — interim tool commentary included. A model may drift interim narration to another language in long sessions; that drift is a defect: detect it, revert immediately, and continue in English. The shipped checker scans `--response` prose for the full drift range as well as artefacts since 1.0.3; on older installs, scan the response text directly with the module's `CJK_FULL` range instead of relying on the artefact path alone.
 
 Scan client-facing artefacts before delivery — a non-zero count fails the gate. Scan for the **full** drift range, not just Han characters:
 `[\u2e80-\u2eff\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\u3100-\u312f\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]`
 
-A narrow `[\u4e00-\u9fff]` class covers CJK Unified Ideographs only and misses 9 of 11 realistic drift samples — full-width punctuation, ideographic space, kana, Hangul, Ext-A and compatibility forms all pass clean. Drift usually arrives as punctuation before it arrives as words, so the narrow class misses the earliest signal. Run the shipped checker rather than eyeballing it — it lives beside this skill, so use the absolute path (a bare relative path only resolves when the working directory happens to be the skill folder, which it is not in a cron job):
+A narrow `[\u4e00-\u9fff]` class covers CJK Unified Ideographs only and misses 9 of 11 realistic drift samples — full-width punctuation, ideographic space, kana, Hangul, Ext-A and compatibility forms all pass clean. Drift usually arrives as punctuation before it arrives as words, so the narrow class misses the earliest signal. Run the shipped checker rather than eyeballing it. Resolve its absolute path from the `skill_dir` returned by the current `skill_view(name='quality-guard')` call, then append `scripts/quality_gate.py`; category folders and profile locations are not part of the checker's interface. Inspect that file's `--help` before adapting the invocation. In the example, replace the skill-directory placeholder with that resolved path:
 
 ```
-python "%LOCALAPPDATA%\\hermes\\profiles\\<profile>\\skills\\software-development\\quality-guard\\scripts\\quality_gate.py" \
+python "<resolved-skill-dir>/scripts/quality_gate.py" \
   --response reply.md --artefact report.html --tier 3 --log runs.jsonl
 ```
 

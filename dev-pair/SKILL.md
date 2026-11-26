@@ -1,7 +1,7 @@
 ---
 name: dev-pair
 description: "Second-opinion critique/review from a different LLM."
-version: 1.2.18
+version: 1.2.19
 author: Justin Johnson
 license: MIT
 platforms: [macos, linux, windows]
@@ -31,6 +31,12 @@ user, not to you. Load this skill for the how; wait to be asked for the when.
 **Run it only when the user explicitly asks**, in words like:
 "get a second opinion", "run it past the dev pair", "devpair this",
 "have another model review this", "what does the pair think".
+
+**A standing directive counts as asking.** When the user has given the pair a
+standing role in a named workflow (for example "plan with A, verify with B,
+code with C"), every review inside that workflow is user-requested: pass
+`--requested-by user` and `--with PROVIDER/MODEL` for the model they named.
+It covers only the workflow it names; anything else still waits to be asked.
 
 If you believe a review is genuinely warranted — a security boundary, a
 concurrency change, a migration, a bug that has survived two fixes — **offer it
@@ -141,12 +147,22 @@ and why.
 Running the panel:
 
 - **Launch reviewers in parallel**, one background process each with its own
-  `--session` and its own `--json` output file. The ledger and cap are locked,
-  so concurrent runs are safe; running them one after another only doubles the
-  wait.
-- **Write your own findings list before opening any review.** Reading theirs
-  first anchors you; comparing afterwards shows what only you caught and what
-  you missed.
+  `--session` and its own `--json` output file, and stderr on its own redirect:
+  the `[devpair] ROUTE MISMATCH` banner and shell echoes go to stderr, so a
+  `2>&1` merge into the JSON file forces hand-stripping before it parses. The
+  ledger and cap are locked, so concurrent runs are safe; running them one
+  after another only doubles the wait.
+- **Write your own findings list before opening any review — single reviewer or
+  panel.** Reading theirs first anchors you; comparing afterwards shows what
+  only you caught and what you missed.
+- **Respect a named final decider.** When the user assigns final authority to
+  one model, run the other contributions as advisory first and have the decider
+  author the actual deliverable with a disposition for every material
+  suggestion. Preserve the decider's final bytes and hash; put parent summaries
+  and later owner decisions in clearly attributed companions — never silently
+  replace the decision with a synthesis, and never claim the advisers reviewed
+  the final bytes. Model authority never overrides owner scope, evidence or
+  spending limits.
 - **A second round on a revised artefact is a `followup` on each reviewer's own
   session** (paid again, so only when the user asks), with the new revision
   attached as evidence. Each reviewer re-checks its own earlier findings against
@@ -154,9 +170,13 @@ Running the panel:
   earlier finding the revision integrated wrongly or incompletely.
 - **Probe every claim the artefact makes about real tools — before the paid
   round and again after triage**: read the source, run `--help` or a dry run,
-  inspect the actual data, and put the verified fact in the packet. Reviewers
-  only read the text, so an artefact that misdescribes a tool passes all of
-  them — a panel spent critiquing false premises buys a redo at full price.
+  inspect the actual data, and put the verified fact in the packet. For a
+  security-critical contract, include the exact pinned dependency functions and
+  schema constraints that decide it — not only the consumer and synthetic
+  fixtures — or reviewers substitute generic version knowledge for the missing
+  evidence. Reviewers only read the text, so an artefact that misdescribes a
+  tool passes all of them — a panel spent critiquing false premises buys a redo
+  at full price.
 - **Anything you add after the last review is unreviewed.** Mark it so in the
   artefact and in your report, and put it before the panel at the next gate
   rather than presenting it as endorsed.
@@ -353,9 +373,17 @@ would be sent, and costs nothing.
 Before a named-model gated run, `--dry-run` with the exact intended `--driver`,
 `--with`, `--requested-by`, evidence and `--gate` options. Inspect the selected
 reviewer, evidence coverage, included files and packet size, then make the paid
-call separately. Do not chain the dry run and the paid call in one shell
-command: reading the dry run is the decision. A clean dry run is routing and
-coverage evidence, not a verdict.
+call separately, from the SAME working directory and launch environment
+(`DEVPAIR_HERMES_CMD` prefix, `HERMES_PROFILE`, `DEVPAIR_PROMPT_TRANSPORT`) as
+the dry run: reviewer selection, CLI resolution and evidence coverage all
+depend on them, so a dry run under the default env proves nothing about what an
+override would select. Run it from the repo that holds the evidence — launched
+from a parent or unrelated directory, every git call fails, `--files` evidence
+gathers truncated, and the verdict then describes the hole, not the code. Do
+not chain the dry run and the paid call in one shell command: reading the dry
+run is the decision. A clean dry run is routing and coverage evidence, not a
+verdict. With `--json`, the dry run prints one JSON object (driver, reviewer,
+coverage, cap) you can parse; the text header is for humans.
 
 **`debug` emits analysis, not an approval verdict**, so `debug --gate` fails
 closed and is the wrong gate for a debugging session. An advisory debug result
@@ -497,13 +525,16 @@ fallback order. Entries missing from `order` still serve as fallbacks.
    "use the config toolsets" — the reviewer had terminal/write tools under YOLO.
    An unknown toolset name is refused by Hermes, never widened.)
 2. **`followup` is how a review becomes a conversation** — it remembers what it
-   said, notices what you silently dropped, and concedes when out-argued. But it
-   is another paid call: run it when the user wants the loop closed, or offer it
-   ("want me to put these fixes back to the pair?"), not automatically. If a
-   requested `--gate` fails, stop before the gated phase and report the actual
-   exit, verdict and findings. Do not continue because the prose sounds
-   favourable, and do not issue `followup` or another paid critique on your own:
-   wait for the user's decision before spending again.
+   said, notices what you silently dropped, and concedes when out-argued. It is
+   another paid call. For a one-off review, ask before buying a follow-up (or
+   offer it: "want me to put these fixes back to the pair?"); for an explicitly
+   authorised review loop, continue the rounds its scope and limits cover
+   without re-asking at every finding — a fixed number of authorised calls is
+   NOT a loop, and a loop mandate does not outlive its recorded limits. If a
+   requested `--gate` fails, hold the gated phase and report the actual exit,
+   verdict and findings. Do not continue because the prose sounds favourable,
+   and do not issue `followup` or another paid critique outside the recorded
+   authority: wait for the user's decision before spending again.
 3. **Disagreeing is legitimate.** Push back with reasoning. A pair you always
    obey is just a slow linter. But answer every point — it will notice silence.
 4. **Report its verdict to the user honestly**, including when it says STOP or
@@ -586,11 +617,14 @@ and challenges a wrong premise first. These are prompt-level Council crossovers
 - **User-requested reasoning effort is per invocation.** Confirm the installed Hermes CLI and target adapter support the requested level, then append e.g. `--reasoning max` to the native Hermes command prefix in `DEVPAIR_HERMES_CMD`; retain `--driver`, `--with` and `--requested-by user` on devpair. Do not change persistent model/config defaults for a review. `--timeout`/`--budget` limit wall-clock, not reasoning effort; elapsed time or token totals do not prove a named model ran at max.
 - **Large prompts travel by file, not argv.** Past ~30k chars on Windows (CreateProcess caps a command line at 32,767) the prompt goes through a private temp file to `hermes chat -Q --query-file --format stream-json`; `DEVPAIR_PROMPT_TRANSPORT=inline|file|auto` overrides. A forced-inline oversize prompt is reported as "too large", never as "CLI not found". If a reviewer's answer arrives but the call never returns (observed under a profile with host-isolated plugins and MCP servers), set `DEVPAIR_PROMPT_TRANSPORT=file` and repeat the dry run: the `--query-file` path exits cleanly there.
 - **A review that finishes but prints nothing (Windows).** A virtualenv's `Scripts\hermes.exe` listed on PATH before `<hermes-home>\bin\hermes.exe` can complete the turn (usage file written, reply saved in `state.db`) yet relay nothing to stdout. Since 1.2.6 devpair uses the installer's CLI in place of a `Scripts` launcher or a failed PATH lookup, recovers a completed silent turn read-only from the session store (receipt `recovered_from: session-store`, plus a warning), and `devpair doctor` flags a launcher override. Test a candidate command with `<cmd> -z "Reply OK"`: it must print OK. Empty stdout is a failure whatever the exit code.
-- **Provider rate-limiting masquerades as a timeout.** An upstream HTTP 429 exhausts the CLI's 3 retries slowly and presents as "reviewer timed out after Ns". Probe cheaply (`hermes -z "Reply PROBE_OK" -m <model> --provider <p> -t context_engine --ignore-rules` — never `-t ""`, which loads every tool); if the probe fails fast with a usage limit, wait for the reset time named in the failure text and probe again. Spend the paid review only once a probe answers: a review sent into a live limit still burns a capped attempt plus minutes of timeout. A timeout kills the whole reviewer process tree. A first attempt that burns its whole timeout with no output, on a complete packet with a probe that answers, is a wedged generation: rerun the identical packet once; two full-timeout stalls in a row mean the task is too big, so split it.
+- **Provider rate-limiting masquerades as a timeout.** An upstream HTTP 429 exhausts the CLI's 3 retries slowly and presents as "reviewer timed out after Ns". Probe cheaply (`hermes -z "Reply PROBE_OK" -m <model> --provider <p> -t context_engine --ignore-rules` — never `-t ""`, which loads every tool); if the probe fails fast with a usage limit, wait for the reset time named in the failure text and probe again. Spend the paid review only once a probe answers: a review sent into a live limit still burns a capped attempt plus minutes of timeout. Probe every named reviewer slot before a paid panel, not only when a limit is suspected — a dead grant falls through the whole independent list, each fallthrough another capped attempt, and the slot's text arrives as a reported-mismatch no triage can rescue. A timeout kills the whole reviewer process tree. A first attempt that burns its whole timeout with no output, on a complete packet with a probe that answers, is a wedged generation: rerun the identical packet once; two full-timeout stalls in a row mean the task is too big, so split it.
+- **A wrapper must not pin `DEVPAIR_HERMES_CMD` to a guess.** A launcher that completes turns but prints nothing converts every wrapped review into the silent-stdout failure mode; devpair's own candidate probing finds the working CLI. Override only with a command verified via `<cmd> -z "Reply OK"` printing OK — and verify it on a backend-launching path, because a dry run never launches the backend and proves nothing about the override either way.
+- **Multi-line flags die at the shell-wrapper layer.** A `.cmd`/batch wrapper's `%*` cuts the command line at the first newline, silently dropping every later flag — a "dry run" can become a PAID call on the default reviewer with `requested_by: unattributed`. Call the Python entry directly with an argument list when any argument contains a newline, and prove a dry run is genuine by counting `invocations.jsonl` records before and after.
+- **Subscription reviewers ride their plan's OAuth lane, not an API key.** If the user names a subscription-backed model, resolve the credential lane (OAuth login vs API key) before launch, keep API-key overrides out of the command, and read the probe's usage metadata — plan-included spend is recorded, not free, and is not permission to serve anything beyond the review itself. A timed-out attempt is not input; report the gap rather than silently substituting a paid key or another model.
 - **Under an MSYS/git-bash terminal `shutil.which('hermes')` fails for the child python** (POSIX-mangled PATH) — every review dies as "CLI not found" while `devpair doctor` (direct API probes) stays green. Since 1.2.6 a failed lookup falls back to `<hermes-home>\bin\hermes.exe` when it exists; otherwise set `DEVPAIR_HERMES_CMD` to the NATIVE absolute path of hermes.exe; bash-exported env can also vanish through extra spawn layers, so the durable fix is a self-setting shim (`if not defined DEVPAIR_HERMES_CMD set "DEVPAIR_HERMES_CMD=%~dp0hermes.exe"` in devpair.cmd).
 - **Reviewing with no evidence** produces generic advice. Attach the diff or files.
 - **Same-family review** — heed the warning, pass `--reviewer` or fix `--driver`.
-- **Evidence is size-capped per section, so check sizes before a paid run.** Diffs truncate at ~60k chars (the manifest records it and `--gate` will refuse an approval on it). Review them in slices: `--diff-ref` takes no pathspec, so slice by committing per-area changes or by cloning the repo and restoring one file onto the base commit. A `--plan` is capped at 30,000 chars and each `--files` entry at 24,000 including the line numbers devpair adds (90,000 in total). Overflow is cut from the MIDDLE and the run carries on: the packet gets a truncation marker, the reviewer is told what is missing, `--json` reports `coverage: partial` with `coverage_gaps`, and stderr says `EVIDENCE PARTIAL`. Nothing fails without `--gate`, so a caller that ignores both gets a review of a document with a hole in it. For a long plan or brief, split it at section boundaries into consecutive parts of at most ~18k chars, pass them all with `--files`, and make `--plan` a one-line pointer ("one document in N consecutive files; read them in order"). Confirm with `--dry-run` (free) that every part goes in full, then check that `coverage` is `complete` in the result. Large packets are slow too: ~55k chars took 4–6 minutes per frontier reviewer, close to the 420 s default, so pass `--timeout 900` (near the 90k cap, `--timeout 1800`). Budgeting arithmetic and splitting several coupled documents: `references/field-notes.md`.
+- **Evidence is size-capped per section, so check sizes before a paid run.** Diffs truncate at ~60k chars (the manifest records it and `--gate` will refuse an approval on it). Review them in slices: `--diff-ref` takes no pathspec, so slice by committing per-area changes or by cloning the repo and restoring one file onto the base commit. A `--plan` is capped at 30,000 chars and each `--files` entry at 24,000 including the line numbers devpair adds (90,000 in total). Overflow is cut from the MIDDLE and the run carries on: the packet gets a truncation marker, the reviewer is told what is missing, `--json` reports `coverage: partial` with `coverage_gaps`, and stderr says `EVIDENCE PARTIAL`. Nothing fails without `--gate`, so a caller that ignores both gets a review of a document with a hole in it — and reviewers STILL return confident, complete-sounding findings (even rankings) of what they did see. Read `coverage`/`coverage_gaps` from the `--json` BEFORE harvesting conclusions; a follow-up packet with the omitted material, merged with the truncation disclosed, is the repair. For a long plan or brief, split it at section boundaries into consecutive parts of at most ~18k chars, pass them all with `--files`, and make `--plan` a one-line pointer ("one document in N consecutive files; read them in order"). One oversized source FILE splits the same way: consecutive line-range excerpts as separate `--files` entries, each headed `# EXCERPT A/B (lines X–Y of N of this file)`, so the reviewer knows the slice shape. The cap is on TOTAL packet context, not files alone — a large plan plus large files clips the files; trim what you can spare and re-run the free `--dry-run` after every re-cut, matching the printed file list against what you INTENDED to send. Confirm `coverage` is `complete` before the paid call. Large packets are slow too: ~55k chars took 4–6 minutes per frontier reviewer, close to the 420 s default, so pass `--timeout 900` (near the 90k cap, `--timeout 1800`). Budgeting arithmetic and splitting several coupled documents: `references/field-notes.md`; a splitter that packs lines to the caps and cuts only at section boundaries: `scripts/split_packet.py`.
 - **Evidence kept outside the working tree draws false citation flags.** The `UNVERIFIED CLAIMS` check resolves cited paths against the current tree, so a file that WAS sent from elsewhere (a scratch folder, a staging copy) can be reported as missing. Re-check the cited lines in the file actually sent before discarding a review on that flag, and keep the flag rather than editing the receipt. Run from the tree that holds the evidence to avoid it.
 - **Flattened packet filenames draw false citation flags too.** The citation check matches a reviewer's cited paths against the packet's file names, so evidence staged as `pkg__sub__file.py.txt` while the reviewer cites `pkg/sub/file.py:64` comes back in `unverified_claims` even when `coverage: complete` proves the file arrived whole. Map each flagged `file:line` back to the packet entry (or the real file) before judging the citations fabricated — the flag is then a naming artifact, not proof of hallucination; keep the harness flag either way. `coverage: complete` certifies the manifest's files were sent whole, never that every cited line number resolves inside the displayed text.
 - **Redaction can rewrite ordinary code.** Assigned-secret redaction also replaces lines such as `run(secret=secret)` and `token = (deadline, proc)`, so the reviewer can report a defect that is not in your source. Watch the redaction count and anchor findings against the real file (details in `references/field-notes.md`).
@@ -599,11 +633,16 @@ and challenges a wrong premise first. These are prompt-level Council crossovers
 - **A short verdict-less reply is a failed attempt**, not a review (a model expecting tools often answers "I'll check X first…"); devpair falls through to the next backend. Long verdict-less reviews are kept and fail the gate closed.
 - **Treating it as an oracle.** It has no access to your terminal, tests, or
   runtime — it reasons from what you pasted. Verify its claims before acting on
-  them, especially file:line references. A packet of planning documents alone
+  them, especially file:line references. Claims about observable local state
+  ("the data shows no X") are the cheapest to settle: run a read-only probe of
+  the real store and adopt the finding as probe-backed or record it refuted in
+  the triage — never on reviewer authority alone. A packet of planning documents alone
   (no source) forces it to reconstruct code from memory: it cites `file:line` it
   never saw. The harness flags those as unverified, and each still needs checking
   against the real file before acting (they may well be right).
 - **First call after idle** can take 60-90s. That is the model thinking, not a hang.
+- **Machine-generated config needs a machine check.** LLM-written YAML, JSON or OpenAPI must be parsed/validated before it is filed or reviewed: a single lost newline can mangle a contract a human eye skims past. Fix the line mechanically, record the fix in the file header, and never let the validator's pass stand in for review of meaning.
+
 - **Small local reasoning models are slow reviewers.** A 9B-class local model
   emits a long reasoning trace before content — even a trivial probe takes
   ~2 minutes, and a real review with a large diff can exceed the 420s default.
@@ -622,6 +661,19 @@ and challenges a wrong premise first. These are prompt-level Council crossovers
   turn earlier. Run the test suite after taking its advice.
 - **More field notes** (route probes, credential pools, packet budgeting, hashing,
   Windows recovery, multi-round evidence): `references/field-notes.md`.
+
+- **Verdict formatting is not a verdict.** A reviewer can write `**Verdict: REVISE BEFORE USE**`; the bold marker before the label no longer breaks the gate parser, but a genuinely unparseable verdict still fails closed. Ask for one unadorned `VERDICT: ...` line in the brief; never convert a prose ruling into a machine PASS, and never re-run a paid call purely to fix formatting. Quoted severity labels cut both ways: a peer critique quoting another response's `[BLOCKER]` while refuting it can increment the blocker count — keep the raw response, adjudicate the claim, and don't buy a punctuation-only rerun.
+- **Scoped severity tags count.** `[BLOCKER: pilot]` or `[CRITICAL-privacy]` are blockers; conversely a zero blocker count plus a green exit does not erase findings you can see in the raw text — enumerate and disposition every material finding in the response before claiming sign-off, and record any parser/raw discrepancy rather than editing the receipt.
+- **Images do not travel as evidence.** `--files` sends text; an image arrives as a base64-clipped stub the reviewer cannot see. For "review the look of this" briefs, build a text dossier instead: measured DOM geometry/computed styles at each viewport, the stylesheet, and a structure-count summary — reviewers reason well over numbers, not over pixels they never received.
+- **A stale evidence bundle burns a paid round.** A snapshot directory built for round N serves round N's bytes; once the tree changes, reusing it sends reviewers code that no longer exists and their findings come back "inapplicable". Rebuild evidence from the CURRENT tree before every round and hash it in the same step.
+- **A reused `--session` replays its stored reviewer.** A failed first attempt can pin an unintended reviewer into the session file; later turns in that session answer under the OLD reviewer while a fresh `--dry-run` (new argv) shows the new one. After a failed or mismatched run, `devpair reset` (or a new session name) before the retry, and confirm the run's `reviewed by` banner line, not just exit 0.
+- **An ad-hoc `--with` list has NO fallback.** A reviewer that answers a terse stub ("OK") is treated as `returned no review`, and with `--with` there is no next candidate — the brief must demand a full structured document (sections, a verdict heading, a closing marker line to grep for), or one terse reply burns the attempt with no retry path.
+- **Run at the effort the user requested, never above it.** An over-delivered `max` reasoning effort can consume the entire `--timeout` and return nothing from a paid run. The repair is the cheap probe, then retry at the requested level with a generous timeout.
+- **Redirected output can stay empty until the review returns.** A 0-byte output file mid-run is not a failure: read `devpair audit --days 1` and check the process before relaunching — a relaunch spends a second capped attempt. A terminal/runner timeout is not a review either; if no persisted verdict exists, probe provider health, then retry with a bounded timeout and the smallest useful packet. Never present a timeout as approval.
+- **When the pair must BUILD an artefact, not review one, bypass devpair's modes.** Every mode injects a verdict-format system prompt, so a "produce the document" brief still gets a critique back. Use a direct one-shot call on the same transport with the output contract in the brief (exact headings, fenced blocks, a closing marker line) and verify the fence count before harvesting.
+- **A misstated driver poisons independence.** Read the provider/model from the current runtime immediately before the review; never copy it from an earlier packet or a config default. If a completed receipt reveals the driver was wrong, preserve the raw run but correct the triage: label the result same-family where applicable and do not claim cross-family corroboration.
+- **Resolve the user's casual model name before spending.** A spoken or dotted form may resolve to no provider's model list, and a fallback then serves a different model while a tiny probe still "succeeds" through the same fallback. Enumerate what actually exists, probe the exact provider/model pair, and require the reported model to match — only the route receipt shows the substitution.
+- **Match a late completion to its run id before acting on it.** A backgrounded review finishing after you reported is usually the same run re-delivered; dedupe on run id and packet hash, not on "a completion notification appeared". A wrapper's outer exit 0 can also hide an inner failure with an empty result file — require the substantive reviewer response and its receipt before counting the seat answered.
 
 ## Safety Behaviours You Should Know
 
@@ -730,9 +782,10 @@ with a stubbed backend). No network required. Run after any change; set
 ## Files
 
 - `devpair.py` — implementation
-- `test_devpair.py` — 110 regression tests (605 checks)
+- `test_devpair.py` — 113 regression tests (621 checks)
 - `references/field-notes.md` — field-tested notes behind the Pitfalls
 - `references/offline-assessment.md` — inspecting the install without paid calls
+- `scripts/split_packet.py` — split a long document into cap-respecting evidence parts
 - `devpair` — reference CLI wrapper. The installer generates its own shim
   (`devpair.cmd` on Windows, an interpreter-chain bash script on POSIX), so
   this file is only needed for a manual install.
@@ -748,7 +801,9 @@ with the session name and run id — and `outcome` records; read it with
 `order` to reorder reviewer preference, `reviewers` to declare your own roster,
 `daily_cap` for a hard ceiling on paid attempts per day, `require_attestation`
 to make `--requested-by` mandatory, `reviewer_toolset` (default
-`context_engine`) and `prompt_transport` (`auto`/`inline`/`file`).
+`context_engine`), `prompt_transport` (`auto`/`inline`/`file`), and an optional
+per-entry `reasoning` field on a roster reviewer (its standing effort level,
+applied when the call does not name one).
 
 **Upgrading from ≤1.1.22:** old sessions load unchanged (and are redacted on
 load); run `devpair prune --redact` once to rewrite them on disk. Old ledger

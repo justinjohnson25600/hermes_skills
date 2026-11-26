@@ -50,7 +50,7 @@ a success.
 
 ## Installation
 
-Markdown-only. No code, no dependencies, no configuration.
+`SKILL.md` plus declared support files: four reference documents and one 13-line bash helper (`scripts/verify-exists.sh`). No dependencies, no configuration.
 
 ### Quickest — one line
 
@@ -59,13 +59,14 @@ curl -fsSL https://raw.githubusercontent.com/justinjohnson25600/hermes_skills/ma
 ```
 
 That finds your Hermes home (`$HERMES_HOME`, else `%LOCALAPPDATA%\hermes` on
-Windows, else `~/.hermes`) and places `SKILL.md` in the `productivity` category.
+Windows, else `~/.hermes`) and places `SKILL.md` and its declared support files in the `productivity` category.
 
 ### Manual install
 
 ```bash
 mkdir -p <hermes-home>/skills/productivity/verify-results
 cp SKILL.md <hermes-home>/skills/productivity/verify-results/
+cp -R references scripts <hermes-home>/skills/productivity/verify-results/
 ```
 
 ### Prerequisites
@@ -83,6 +84,7 @@ for the other without asking is exactly the failure this skill exists to catch.
 
 ```bash
 ls <hermes-home>/skills/productivity/verify-results/SKILL.md   # should exist
+ls <hermes-home>/skills/productivity/verify-results/references  # four reference files
 ```
 
 There should be exactly **one** copy. If `SKILL.md` also appears at
@@ -291,7 +293,7 @@ the PASS 5 commands yourself — that is the only fully independent path.
 
 ## Version & history
 
-Current: **0.0.12**. See [CHANGELOG.md](CHANGELOG.md) — semver, patch (+0.0.1) per
+Current: **0.0.13**. See [CHANGELOG.md](CHANGELOG.md) — semver, patch (+0.0.1) per
 published change.
 
 ## License

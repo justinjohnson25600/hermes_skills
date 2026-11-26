@@ -1,6 +1,6 @@
 {
     "name": "llm-council",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "category": "autonomous-ai-agents",
     "description": "Multi-model council deliberation that preserves dissent; protocol + hermes-council runtime patches.",
     "needs_reviewer_config": false,
@@ -8,7 +8,12 @@
         "README.md",
         "plugin-patch/0001-devpair-convergence-phases-5-6-premise-confidence-fl.patch",
         "plugin-patch/0002-docs-compact-vs-strict-protocol-table-exact-call-cou.patch",
-        "plugin-patch/0003-council-review-fixes-GLM-5.3-failed-corrective-retry.patch"
+        "plugin-patch/0003-council-review-fixes-GLM-5.3-failed-corrective-retry.patch",
+        "references/evidence-adjudication.md",
+        "references/direct-routes.md",
+        "references/packet-discipline.md",
+        "references/preflight-and-spend.md",
+        "references/runtime-usage.md"
     ],
     "next_step": "optional runtime upgrade: see README.md 'Upgrading the hermes-council plugin'"
 }

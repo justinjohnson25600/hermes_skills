@@ -910,6 +910,75 @@ def test_partial_evidence_is_shouted_in_json_mode(base):
           r.stderr[-300:])
 
 
+# --- field-honed fixes: verdict emphasis, scoped tags, dry-run JSON ----------
+@isolated
+def test_verdict_regex_tolerates_emphasis_markers(base):
+    print("\n[verdict] bold/italic markers around the label still parse")
+    check("plain heading parses", devpair.parse_verdict("## VERDICT\nSHIP") == "SHIP")
+    check("bold whole-line verdict parses (**Verdict: REVISE BEFORE USE**)",
+          devpair.parse_verdict("**Verdict: REVISE BEFORE USE**") == "REVISE BEFORE USE",
+          f"got {devpair.parse_verdict('**Verdict: REVISE BEFORE USE**')!r}")
+    check("italic label parses", devpair.parse_verdict("_Verdict: STOP_") == "STOP",
+          f"got {devpair.parse_verdict('_Verdict: STOP_')!r}")
+    check("backticked label parses", devpair.parse_verdict("`Verdict: STOP`") == "STOP",
+          f"got {devpair.parse_verdict('`Verdict: STOP`')!r}")
+    # A bolded heading is still a heading: the verdict itself rides the next
+    # line, and only the label line's own emphasis needs tolerating.
+    check("bolded label line inside a heading block parses",
+          devpair.parse_verdict("## VERDICT\n**Verdict: SHIP**") == "SHIP",
+          f"got {devpair.parse_verdict('## VERDICT' + chr(10) + '**Verdict: SHIP**')!r}")
+
+
+@isolated
+def test_scoped_severity_tags_count_as_blockers(base):
+    print("\n[gate] [BLOCKER: scope] and [CRITICAL-x] count as blockers")
+    check("bare [BLOCKER] counts", devpair.count_blockers("x [BLOCKER] y") == 1)
+    check("scoped [BLOCKER: pilot] counts",
+          devpair.count_blockers("findings: [BLOCKER: pilot] the api leaks") == 1,
+          f"got {devpair.count_blockers('findings: [BLOCKER: pilot] the api leaks')}")
+    check("[CRITICAL-privacy] counts",
+          devpair.count_blockers("[CRITICAL-privacy] token logged") == 1)
+    heading = "## BLOCKERS\nnone"
+    check("plural [BLOCKERS] heading does NOT count",
+          devpair.count_blockers(heading) == 0,
+          f"got {devpair.count_blockers(heading)}")
+    check("gate still refuses approval with a scoped blocker",
+          devpair.gate_decision(
+              "## VERDICT\nSHIP\n- [BLOCKER: pilot] x",
+              {"complete": True, "gaps": []})[0] is True)
+
+
+@isolated
+def test_dry_run_json_emits_parseable_json(base):
+    print("\n[cli] --dry-run --json emits one parseable JSON object (no text header)")
+    env = dict(os.environ)
+    env.pop("DEVPAIR_HERMES_CMD", None)
+    (base / "f.py").write_text("x = 1\n")
+    env["HERMES_HOME"] = str(base)
+    cwd = os.getcwd()
+    os.chdir(base)
+    try:
+        r = subprocess.run([sys.executable, str(Path(devpair.__file__)), "critique",
+                            "--files", "f.py", "--driver", "zai/glm-5.3",
+                            "--requested-by", "user", "--dry-run", "--json"],
+                           capture_output=True, text=True, env=env, timeout=120)
+    finally:
+        os.chdir(cwd)
+    check("dry-run exits 0", r.returncode == 0, r.stderr[-300:])
+    import json as _json
+    try:
+        obj = _json.loads(r.stdout)
+        ok = True
+    except Exception as e:
+        ok, obj = False, {"err": str(e), "stdout": r.stdout[:200]}
+    check("stdout is ONE JSON object (no prose header)", ok, str(obj)[:200])
+    if ok:
+        check("JSON carries driver", obj.get("driver", {}).get("family") == "glm", str(obj)[:160])
+        check("JSON carries reviewer", bool(obj.get("reviewer")), str(obj)[:160])
+        check("JSON carries coverage", obj.get("coverage") in ("complete", "partial"), str(obj)[:160])
+        check("JSON marks dry_run", obj.get("dry_run") is True, str(obj)[:160])
+
+
 # --- driver identity (fix: same-family guard must use the LIVE model) -------
 @isolated
 def test_driver_flag_overrides_config_and_env(base):
@@ -3383,6 +3452,9 @@ def main():
         test_verify_template_matches_the_verify_results_skill,
         test_missing_git_skips_instead_of_aborting,
         test_git_using_tests_are_guarded,
+        test_verdict_regex_tolerates_emphasis_markers,
+        test_scoped_severity_tags_count_as_blockers,
+        test_dry_run_json_emits_parseable_json,
     ):
         t()
     check_real_state_untouched(snap)

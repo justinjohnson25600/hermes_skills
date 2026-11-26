@@ -2,6 +2,28 @@
 
 All notable changes to senior-dev-prompt. Semver; every published change bumps the patch number.
 
+## 0.0.7
+- New reference `references/executor-handoff.md`: when the user names a coding model to execute
+  the build, hand off per phase — prove the route (probe plus session-record model/provider
+  check), self-contained phase prompts (measured suite baselines, named prohibitions, shared-file
+  gates, file-scoped commit plans, a VERIFICATION report contract), and independent orchestrator
+  verification between phases. Step 8's Run-now bullet points at it.
+- routing.md: "Run now" now says in plain words what the first session produces and defers (a
+  plan is a document; the build follows only on approval). New section on paste-ready hand-off
+  prompts: small file plus a copy-button preview page, never a chat code block.
+- brief-template.md: after a review round, cut restated sentences first; after any revision, sweep
+  cross-references (IDs, AC coverage, stale numbers) that the self-check does not catch; rewriting
+  a long guarded file needs one unpaginated read and a fresh-path check first.
+- routing.md: route examples use ALL-CAPS dummy tokens, not angle brackets the self-check flags.
+- codev-review.md: treat the authorised call count as a depleting budget and script the
+  dry-run/split/dry-run/paid sequence; a Windows devpair PATH note; "Changes made" states what
+  was and was not independently checked; every cited run_id is confirmed against
+  `devpair audit --json` before delivery.
+- SKILL.md trims to stay under the 12,000-character cap (no rule changes). The script suite
+  gains one check (the new linked reference), 191 -> 192.
+- Landed from honed field copies on jj-amd (0.0.7) and justins-mac-mini fleetops (0.0.16);
+  estate-specific lessons from those copies stay private to the fleet.
+
 ## 0.0.6
 - H2: a clarify form that times out or is cancelled, then answered by the user's next
   message, counts as answered; proceed on it and never re-ask.

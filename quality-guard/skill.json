@@ -1,6 +1,6 @@
 {
     "name": "quality-guard",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "category": "reviewer",
     "description": "Pre-delivery verification discipline with bounded record and execution-evidence checks; never automatic readiness certification.",
     "needs_reviewer_config": false,

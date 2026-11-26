@@ -1,13 +1,21 @@
 # Changelog
 
+Semver, newest first. Patch increments (+0.0.1) per published change.
+
+## 0.0.13 — 2026-11-26
+Consolidates field-tested guidance from the fleet. Versions 0.0.13 and 0.0.14 were never published and are skipped.
+- **Evidence:** name the runtime a check ran on; keep supporting harnesses rerunnable; report ad-hoc checks as ad-hoc; visual or UI changes need a rendered artefact or an explicit "not possible".
+- **Verdicts:** split verdict for review or handoff records; a verdict binds to the exact bytes reviewed; applying some dispositions does not clear REVISE; state what the evidence did not cover, including checks that failed to run; fixes are applied at source and verified in the delivered bytes.
+- **Routing:** exact-model rule and route-receipt check; a pending user decision blocks the run; confirmation rounds send the work, not prior reviews; `--dry-run` before paid runs; regulated material needs a per-destination decision; media-bearing artefacts need the media bound (corrected: `--files` does not skip binary files).
+- **Rules:** two disagreeing checks are settled by looking at the evidence; checking disciplines for derived figures, cited evidence files, captures, word limits, fix rounds, failing-state capture and normalised greps are in `references/check-discipline.md`.
+- **Files:** new `references/check-discipline.md`, `references/multi-reviewer-protocol.md`, `references/routed-review-adjudication.md`, `references/assurance-boundaries.md`, and `scripts/verify-exists.sh`, all declared in `skill.json` `skill_files`. Adjudication reference heading fixed.
+- **Housekeeping:** stray line removed from the 0.0.10 entry.
+
 ## 0.0.12 — 2026-11-02
-- SKILL.md synced from honed live copy on hermes-dev.
+- SKILL.md synced from a honed live copy.
 
 ## 0.0.10 — honed live guidance landed (one-point-in-time packets) (2026-10-30)
-- SKILL.md synced from the honed live copy on hermes-dev (the controller box).
- — verify-results
-
-Semver, newest first. Patch increments (+0.0.1) per published change.
+- SKILL.md synced from a honed live copy.
 
 ## 0.0.8 — 2026-08-30
 

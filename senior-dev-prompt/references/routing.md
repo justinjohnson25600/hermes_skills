@@ -33,7 +33,8 @@ goes in; a brief always carries the real value.
 | T4 | Decompose; brief the first sub-project at its own tier; roadmap for the rest | As T3, one milestone per subsystem | gsd-new-milestone per subsystem | Roadmap only |
 
 **Concrete values.** Write every route with real values: the actual brief path, plan path and phase
-number. The self-check flags placeholders in routes.
+number. The self-check flags placeholders in routes — including angle brackets inside command
+examples, so where an example must show a slot, use an ALL-CAPS dummy token (PHASEFILE, REPO).
 
 **GSD greenfield** starts with interactive `gsd-new-project`; `--auto` implies GSD's auto-approval
 mode and is used only when the user opts in.
@@ -91,6 +92,8 @@ every "Run now" prompt says where to stop:
   confirms it; the prompt then says "write the plan, then execute it" and the brief's change log
   records the waiver. Ordinary wording such as "build it now" or "go" is not a waiver: Run now keeps
   the stop.
+- Say in plain words what the first session will produce and what it defers — a plan is a document,
+  and the build follows only on approval: "run now" reads as "build it now".
 
 The workflow mandate (brief section 11) repeats the same stop point.
 
@@ -99,3 +102,17 @@ The workflow mandate (brief section 11) repeats the same stop point.
 When the user picks several things at once, run them in this order: edits → installs → reroute and
 version bump → revalidate → co-developer reviews → revise and revalidate → run. Execution starts only
 after the reroute and the reviews are complete.
+
+## Paste-ready prompts: small file plus a preview page, never a chat code block
+
+When the hand-off prompt must travel through chat, deliver it so the user can copy it in one
+click — a fenced code block inside the chat surface is exactly what the user should not have to
+select around. Write the prompt to a file in the project (the source of truth), then generate an
+HTML preview that renders the text in a `<pre>` with a **Copy prompt** button
+(`navigator.clipboard.writeText`, falling back to select-all plus Ctrl+C on the same click), and
+attach it with a `::preview{file="<absolute path>"}` directive alone on a line. Build the widget
+from the saved prompt file, not from the prompt as typed, and verify before showing it: unescape
+the preview's `<pre>` text and assert it equals the file, and `node --check` any embedded script.
+Keep the prompt itself small — it names the brief's path, the first step and the stop point; the
+brief carries everything else, so a second copy of brief content inside the prompt is drift
+waiting to happen.

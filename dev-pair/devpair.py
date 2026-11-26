@@ -1759,11 +1759,14 @@ BAD_VERDICTS = {"DO NOT SHIP", "STOP", "NEEDS WORK", "RECONSIDER",
 _VERDICT_RE = re.compile(
     # Tolerates the forms a model actually emits: with or without heading
     # hashes, "PASS 5 — VERDICT", "PASS 6 — VERDICT & WHAT HAPPENS NEXT", and
-    # an inline "VERDICT: APPROVE". Being strict here does not fail safe — an
+    # an inline "VERDICT: APPROVE". Leading emphasis markers ("**Verdict:
+    # SHIP**") count as hashes — a bolded label is still a verdict, and a
+    # gate that cannot read it fails closed on punctuation (field lesson,
+    # 2026-11). Being strict here does not fail safe — an
     # unparseable verdict fails the gate, so a well-formed review would be
     # rejected on punctuation. The heading may carry trailing words; the
     # verdict itself is then on the next line.
-    r"^\s*#*\s*(?:PASS\s*\d+\s*[—\-–:]\s*)?(?:REMAINING\s+)?VERDICT"
+    r"^\s*[*_`#]*\s*(?:PASS\s*\d+\s*[—\-–:]\s*)?(?:REMAINING\s+)?VERDICT"
     r"(?:\s*[&/][^\n]*|\s+(?:AND|WHAT)[^\n]*)?"
     r"\s*(?:[:：—\-–]\s*|$)\s*(.+?)$",
     re.M | re.I,
@@ -1786,6 +1789,10 @@ def _all_verdicts(response: str) -> list[str]:
     out: list[str] = []
     for m in _VERDICT_RE.finditer(response or ""):
         line = m.group(1).strip().strip("*_` ").upper()
+        # A heading can swallow the label line that follows it ("## VERDICT"
+        # then "**Verdict: SHIP**"): the captured text then begins with the
+        # label itself. Strip that prefix so the token underneath parses.
+        line = re.sub(r"^VERDICT\s*[:\u2014\-\u2013]?\s*", "", line)
         # Longest-first so "DO NOT SHIP" wins over "SHIP", and
         # "PROCEED WITH CHANGES" over "PROCEED".
         known = ["DO NOT SHIP", "SHIP AFTER FIXES", "PROCEED WITH CHANGES",
@@ -1810,7 +1817,11 @@ def count_blockers(response: str) -> int:
     emits [CRITICAL]. Counting only one would let --gate pass a review full of
     critical findings.
     """
-    return len(re.findall(r"\[(?:BLOCKER|CRITICAL)\]", response or "", re.I))
+    # A scoped tag — "[BLOCKER: pilot]", "[CRITICAL-privacy]" — is still a
+    # top-severity finding; requiring the bare "[BLOCKER]" spelling let a
+    # zero count coexist with real blockers (field lesson, 2026-11). \b keeps
+    # plural "[BLOCKERS]" (a section heading) out of the count.
+    return len(re.findall(r"\[(?:BLOCKER|CRITICAL)\b[^\]]*\]", response or "", re.I))
 
 
 def gate_failed(response: str) -> tuple[bool, str]:
@@ -2500,6 +2511,30 @@ def cmd_pair(args) -> int:
         )
 
     if args.dry_run:
+        if getattr(args, "json", False):
+            # Machine-readable dry-run preflight: parse this, never the text
+            # header (which stays for humans). The paid paths nest results
+            # differently, so --json --dry-run is its own shape by design.
+            cov, gaps = coverage_status(manifest)
+            print(json.dumps({
+                "dry_run": True, "mode": mode,
+                "driver": driver,
+                "reviewer": {"key": reviewer.get("key"),
+                             "label": reviewer["label"],
+                             "provider": reviewer["provider"],
+                             "model": reviewer["model"],
+                             "family": reviewer.get("family"),
+                             "same_family_as_driver": bool(reviewer.get("same_family_as_driver")),
+                             "independence": ("same-family" if reviewer.get("same_family_as_driver")
+                                              else "unverified" if reviewer.get("unverifiable")
+                                              else "independent")},
+                "fallbacks": [c["label"] for c in order[1:]] if len(order) > 1 else [],
+                "context_chars": len(context),
+                "coverage": cov, "coverage_gaps": gaps,
+                "session": spath.stem, "next_turn": len(sess.get("turns", [])) + 1,
+                "daily_cap": {"used": runs_today(), "cap": daily_cap()},
+            }, default=str))
+            return 0
         print(f"driver   : {driver['provider']}/{driver['model']}  (family: {driver['family']})")
         print(f"reviewer : {reviewer['label']}  {reviewer['provider']}/{reviewer['model']}")
         if reviewer.get("same_family_as_driver"):

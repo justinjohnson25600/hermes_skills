@@ -12,6 +12,10 @@ Placeholders such as `<slug>` below describe what goes there; a brief always car
   itself a Hermes home or profile directory, or cannot be written, the workspace is the user's home
   directory; a project folder that merely sits inside a Hermes home stays the workspace. The user
   may name another path.
+- Rewriting a long brief with an overwrite-guarded write tool: the guard needs one unpaginated
+  read of the current file (paginated reads and your own edits do not count). Write the revision
+  to a fresh path, check it there, then replace the original only after confirming it still
+  matches the bytes that were reviewed.
 - First line: `# Brief: <plain title>`.
 - Directly under it, one metadata line, keys separated by ` · `:
 
@@ -99,6 +103,10 @@ quote, SC-1 and SC-2) · `## Scope` (in and out) · `## Decisions` (`| Decision 
   example `- v2 (2026-10-12): installed writing-plans; route D → A`.
 - Numbers (time, cost, tokens, sizes) carry their source: measured (name the artefact) or projected
   (state the basis). A projection stays ASSUMED until it is measured.
+- After any revision, sweep cross-references by script or grep — the self-check does not catch
+  cross-reference defects: every ID defined and referenced, every requirement covered by an AC row,
+  table status counts versus the prose that names them, stale numbers from the previous version
+  (times, counts, versions), and leftover placeholder tokens.
 
 ## Word budgets
 
@@ -107,6 +115,8 @@ Co-developer review section. Over budget: cut repetition, move detail into table
 tier. Draft to about 90% of the budget, watching the count as you write. When a cut is needed, make
 a few large edits, starting with any section that repeats a table or register (replace it with a
 pointer): one-word trims cost a self-check round each, and retyping whole sections adds new errors.
+After a review round adds words, cut sentences that restate other sections first — the review
+section itself is not counted.
 
 ## Placeholders
 

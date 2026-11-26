@@ -11,7 +11,7 @@ for the runtime** that implements it, the `girayk/hermes-council` plugin.
 curl -fsSL https://raw.githubusercontent.com/justinjohnson25600/hermes_skills/main/install.py | python3 - llm-council
 ```
 
-This installs `SKILL.md` (and this README and the patches beside it) under
+This installs `SKILL.md` (and this README, the patches and `references/` beside it) under
 `<hermes-home>/skills/autonomous-ai-agents/llm-council/`. On its own the skill
 tells an agent how to run a council with subagents. If the plugin is installed
 too, its bundled copy appears as `hermes-council:llm-council` — same protocol;
@@ -64,9 +64,13 @@ Strict mode has not been benchmarked against compact; it stays opt-in. Seat
 models are yours to configure (`hermes council configure`); none are set by
 these patches.
 
+## Sources
+
+- Cheng et al. (2025), arXiv:2510.01395: AI models affirmed users' actions about 50% more often than humans did. Basis for the endorsement note and the absent-party rule in SKILL.md.
+
 ## Credits
 
 Protocol and runtime: [girayk/hermes-council](https://github.com/girayk/hermes-council),
 after [karpathy/llm-council](https://github.com/karpathy/llm-council).
 
-Current: **1.0.3**. See [CHANGELOG.md](CHANGELOG.md).
+Current: **1.0.4**. See [CHANGELOG.md](CHANGELOG.md).

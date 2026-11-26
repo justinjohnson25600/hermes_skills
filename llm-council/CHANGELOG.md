@@ -1,13 +1,18 @@
-# Changelog
-
-## 1.0.3 — 2026-11-02
-- SKILL.md synced from honed live copy on hermes-dev.
-
-## 1.0.1 — honed live guidance landed (2026-10-30)
-- SKILL.md synced from the honed live copy on hermes-dev (the controller box).
- — llm-council
+# Changelog — llm-council
 
 Semver, newest first. Patch increments (+0.0.1) per published change.
+
+## 1.0.4 — 2026-11-26
+- Folds generic improvements from field-honed copies (1.0.0–1.0.4 lineage); no host-specific content. Protocol: partial-council labelling, packet size and sealing, facts file, chairman adjudication and programmatic tally, route-identity and spend-record rules, same-model self-recognition, completeness checks, direct-route and runtime guidance.
+- New `references/`: `preflight-and-spend.md`, `packet-discipline.md`, `direct-routes.md`, `runtime-usage.md`, `evidence-adjudication.md`.
+- Restores the sources line behind SKILL.md's endorsement figure (README).
+- Version is +0.0.1 on the last published release. Unpublished field copies may carry the same label with different text; FleetOps tooling classifies copies by published blob, never by label.
+
+## 1.0.3 — 2026-11-02
+- SKILL.md synced from honed live copy.
+
+## 1.0.1 — honed live guidance landed (2026-10-30)
+- SKILL.md synced from the honed live copy.
 
 ## 1.0.0 — 2026-10-06
 
@@ -20,7 +25,7 @@ First release in hermes_skills. Two parts:
   runtime used self-review.
 - **plugin-patch/** — three commits for the `girayk/hermes-council` plugin
   (applies to v1.0.0 `18a6663` and to `8b7d666`), developed test-first and
-  reviewed by `zai-indirect/glm-5.3` via dev-pair:
+  reviewed by an external model via dev-pair:
   - default `compact` protocol, no extra calls: members check the premise and end
     with Confidence + Flip condition; reviewers write stake-weighted
     `MATERIAL FLAW:` lines that reach the chairman regardless of ranking; the

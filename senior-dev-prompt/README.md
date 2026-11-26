@@ -36,6 +36,9 @@ shows you the plan before building.
   its word budget. (This checks the brief, not the software built from it.)
 - **Optional co-developer review:** it asks how many other model families should review the brief.
   Each review is one paid model call, made only with your answer.
+- **Hands off to a named coding model:** when you name the model that should do the coding, the
+  hand-off becomes self-contained phase prompts with orchestrator verification between phases
+  (`references/executor-handoff.md`).
 - **Suggests tools:** it searches installed skills, the skills hub and the plugin catalog, and at
   hand-off offers up to three installs. Nothing is installed unless you pick it, after the host's
   inspection and security scan.
@@ -123,7 +126,7 @@ and run the tests.
 ```bash
 python3 scripts/lint_brief.py .hermes/plans/2026-10-12_101500-photo-renamer-brief.md   # exit 0 pass, 1 findings, 2 usage
 python3 scripts/scout.py --pack script-cli --want writing-plans --max 5                   # read-only; never installs
-python3 scripts/test_scripts.py                                                           # 8 regression tests (191 checks)
+python3 scripts/test_scripts.py                                                           # 8 regression tests (192 checks)
 ```
 
 On Windows use `py` or Hermes' own interpreter. `--json` gives machine-readable output.
@@ -158,4 +161,5 @@ On Windows use `py` or Hermes' own interpreter. `--json` gives machine-readable 
 
 ## Version
 
-0.0.3 — see [CHANGELOG.md](CHANGELOG.md). Semver; +0.0.1 per published change.
+Current: **0.0.7** — see [CHANGELOG.md](CHANGELOG.md). Semver; +0.0.1 per published
+change.

@@ -1,7 +1,7 @@
 ---
 name: senior-dev-prompt
 description: Use when a rough build idea needs a senior-dev prompt.
-version: 0.0.6
+version: 0.0.7
 author: Justin Johnson, Hermes Agent
 license: MIT
 platforms: [macos, linux, windows]
@@ -19,20 +19,18 @@ brief. Deliver instructions, not the build; no installs or paid calls without co
 
 ## When to Use
 - The user invokes or names this skill (loading it for the session counts), asks to turn an idea
-  or request into a proper prompt, brief or spec, accepts a one-line offer of it, asks to amend a
-  brief it wrote, or asks to reopen one ("reopen my habit-tracker brief",
-  `/senior-dev-prompt reopen <words>`). Once invoked, brief every build request that follows:
-  "fix it", "build it" and "make it" are requests to brief, not opt-outs. While the skill is active
+  or request into a proper prompt, brief or spec, accepts a one-line offer of it, amends a brief it wrote, or reopens one
+  ("reopen my habit-tracker brief", `/senior-dev-prompt reopen <words>`). Once invoked, brief every build request that follows: "fix it", "build it" and "make it" ask
+  for briefs, not opt-outs. While the skill is active
   the deliverable is the brief and the hand-off, never the build; only an explicit "skip the brief"
   from the user turns it off.
 - Offering it unprompted: not for requests that say to skip planning ("just do it", "no
-  questions"), single obvious edits, questions that are not builds, or system-prompt and
-  image-prompt tuning. Otherwise offer it at most once, in one sentence.
+  questions"), single obvious edits, questions that are not builds, or system- and image-prompt tuning. Otherwise offer it at most once, in one sentence.
 
 ## Prerequisites
 None required. Optional, each degrading gracefully: superpowers and GSD workflow skills (missing
 steps get inline equivalents), dev-pair (co-developer review), and Python 3.8+ through
-`execute_code`, `python3` or `py` for the two helper scripts (without it, apply their rules by hand).
+`execute_code`, `python3` or `py` for the helper scripts (without it, apply their rules by hand).
 
 ## Hard rules
 - **H1** Briefing writes only the brief file (and its folders), temporary review evidence and
@@ -42,7 +40,7 @@ steps get inline equivalents), dev-pair (co-developer review), and Python 3.8+ t
   "Not sure — use your recommendation"; never re-ask a stated fact. A timed-out or cancelled form
   answered by the next message counts as answered. A second round only for a new
   material fork, one bundled clarification of a paid reviewer choice, the user's choice to answer
-  remaining blockers, or a missed round the user asks for again (same questions).
+  remaining blockers, or a missed round the user asks for again.
 - **H3** Every inference is ASSUMED with its reason; CONFIRMED is only what the user said or
   inspection proved.
 - **H4** Name only skills verified installed, one by one; a missing step uses its inline equivalent.
@@ -130,7 +128,8 @@ named fallback on failed verification or non-convergence. A local revision is no
 **Step 8 — Hand-off.** Show the "For you" summary and the path (on messaging platforms, a compact
 numbered summary with the brief attached as a document). Then one form:
 - **Run now:** the hand-off prompt names its stop point (`references/routing.md`); routes that plan
-  stop after writing the plan and show it. T3+ recommends a fresh session started from the brief path.
+  stop after writing the plan and show it. T3+ prefers a fresh session from the brief path. A
+  user-named coding model executes per `references/executor-handoff.md`.
 - **Save only.**
 - **Edit first:** stable IDs, version bump, change-log line, route recomputed when tier, type or
   risk changed, then revalidated; earlier reviews stay tied to their snapshot.
@@ -150,8 +149,8 @@ spends. *Done when* the user's choice is carried out.
 Both live in this skill's folder (`skill_dir`). `execute_code` works without a
 system Python:
 `subprocess.run([sys.executable, "<skill_dir>/scripts/lint_brief.py", "<brief path>"])`.
-Exit codes: 0 pass, 1 findings, 2 usage. `scout.py` never installs; a slow or failed search is one
-ERROR line, and its `MISSING` lines carry install candidates for missing workflow skills.
+Exit codes: 0 pass, 1 findings, 2 usage. `scout.py` never installs; a slow or failed search is one ERROR line; its `MISSING` lines carry
+install candidates for missing workflow skills.
 
 ## Pitfalls
 - With the skill active, "login is broken, fix it" in a repository still gets a brief (measured:
@@ -159,7 +158,7 @@ ERROR line, and its `MISSING` lines carry install candidates for missing workflo
 - "Please start" is not "implement without showing the plan": every Run-now prompt names its stop.
 - Hub results repeat one skill across registries: recommend one.
 - An explicit numeric paid-call cap includes follow-ups; iteration consent is separate. DeepSeek
-  is distinct from OpenAI, Anthropic and GLM even when a tool classifier lacks its entry.
+  is distinct from OpenAI, Anthropic and GLM even when a classifier lacks its entry.
 - Exhaust safe authorized alternatives before declaring a blocker; research a workable recurrence
   prevention solution, keep unaffected work moving, and never bypass scope or safety.
 - Over budget: cut large phrases in one pass; blank lines are not counted and gluing lines breaks sections.

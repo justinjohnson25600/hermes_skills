@@ -55,6 +55,12 @@ paid calls."
 Run each command with `--dry-run` first and read its `evidence` line. When it reports `partial`, split
 the brief into parts of about 18,000 characters in a temporary folder outside the project, pass them
 with `--files`, and keep `--plan` a one-line pointer. A review of partial evidence is labelled PARTIAL.
+Wrap the sequence — `--dry-run`, split, `--dry-run` again, then the paid run — in one script, so a
+mid-flight discovery never spends a second authorised call; read `coverage` from the run's JSON
+rather than grepping stdout. The authorised call count is a depleting budget: settle
+configuration (coverage split, timeout, session) with the free `--dry-run` runs before the paid
+call, and once the count is spent the review loop is closed — a further round needs fresh
+consent.
 
 ## 5. Run
 
@@ -66,6 +72,11 @@ devpair critique --plan "Development brief: <title>" --files <brief path> --ask 
 ```
 
 Only the brief file is sent (H6). Use the real values for every slot.
+
+On Windows `devpair` is not on the bash PATH: run `<hermes home>\bin\devpair.cmd` directly.
+Since dev-pair 1.2.6 it finds `<hermes home>\bin\hermes.exe` itself, so `DEVPAIR_HERMES_CMD` is
+only needed for a non-standard install. `cmd //c` fails when MSYS path conversion is off; use
+`cmd /c`.
 
 ## 6. Fixed review question (exact)
 
@@ -105,6 +116,10 @@ Changes made: ...
 ```
 
 and set `snapshot:` in the metadata line. Earlier reviews stay attached to the snapshot they saw.
+In "Changes made", state what was and was not independently checked (a reviewer's line
+citations, for example, may go unchecked); when a revision adopts the reviewer's own flip
+condition, say so and note the verdict is only conditionally cleared until a further review
+confirms it.
 
 ## 10. Failures
 
@@ -121,4 +136,6 @@ sentence; run it only on yes.
 
 Build the report from each call's own JSON and exit status — consented / attempted / completed /
 verified — citing each `run_id` so the user can cross-check with `devpair audit`. Do not read the
-ledger and never use global daily counts.
+ledger and never use global daily counts. Before delivery, confirm every `run_id` you cite exists
+in `devpair audit --json`: a plausible id is not a receipt, and a hand-off was nearly sent citing
+one that never ran.

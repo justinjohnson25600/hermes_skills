@@ -6,6 +6,8 @@ details after an upgrade: a later release may fix what a note works around.
 
 ## Routes, probes and receipts
 
+- **A revoked first-party CLI token does not invalidate the CLI's own native OAuth.** Before asking the user to re-login, check the credential list for an existing native OAuth entry on the intended install and recover the last exact-route receipt. A `loggedIn: true` flag, the launch model label and dollar estimates do not prove live entitlement, the answering model or the bill; do not retry unchanged failures and do not bridge to an API key when the request named the subscription lane.
+
 - **Hermes can fall back to another model and still return text.** A rejected
   model name (HTTP 400) or another provider error can trigger the configured
   fallback, and the run still answers. A `PROBE_OK` therefore proves nothing
@@ -30,8 +32,12 @@ details after an upgrade: a later release may fix what a note works around.
   fresh login inside the profile did not. Probe that way before blaming usage
   limits, and never substitute another model.
 - **Large-reasoning cloud reviewers can exceed 900 s on a ~40k-char packet.**
-  Probe first: an instant answer means slowness, not an outage. Retry once with
-  a longer `--timeout`/`--budget` and a word limit in `--ask`.
+  Probe first: an instant answer means slowness, not an outage — and a probe
+  with `--usage-file` answers route, reported identity and billing lane together
+  (`cost_status: included` with `estimated_cost_usd: 0.0` is the plan-included
+  signal on subscription routes; `estimated` alone is pricing metadata, not a
+  charge). Retry once with a longer `--timeout`/`--budget` and a word limit in
+  `--ask`.
 - **Custom OpenAI-compatible providers may report provider `custom`.** The
   receipt then shows ROUTE MISMATCH on the provider label while the model name
   matches. Record it as such; do not hide it or call it a match.
@@ -57,7 +63,13 @@ details after an upgrade: a later release may fix what a note works around.
   store read-only for the run's time window (`sessions.model`,
   `billing_provider`, no `role='tool'` messages) and cite the session id.
 
+- **Anchor a direct coder-seat route read to the session id printed on stderr.** A direct `hermes chat --oneshot --query-file` run prints the NEW session id on stderr even when stdout is a machine-readable event log; read exactly that row from the profile's `state.db` read-only (`sessions.model`, `billing_provider`) instead of filtering by a time window — concurrent sessions make a window guess ambiguous. It stays Hermes-reported metadata, not upstream attestation; record it as such.
+
+- **On dev-pair ≤1.2.18 `--dry-run` output is text, not JSON.** `devpair critique --dry-run --json` still emits its text header (driver/reviewer/mode/context/evidence lines), so a JSON parser fails before any data loads; parse machine-readable receipts from real runs only. From 1.2.19 the dry run honours `--json` with a machine-readable preflight object. `evidence: complete` on a dry-run preflight means the brief names all its intended files, not that a verdict exists.
+
 ## Evidence packets
+
+- **Inspect raw severity tags as well as the parsed gate.** A reviewer can emit a scoped tag such as `[BLOCKER: pilot]` that an exact `[BLOCKER]` parser does not count (counted from 1.2.19). A zero blocker count and a successful exit therefore do not erase those findings: enumerate and disposition every raw material finding before claiming sign-off, preserving the original receipt and any parser discrepancy.
 
 - **Budget the packet arithmetically, not by eye.** Caps are per section: a
   `--plan` 30,000 chars (raw), each `--files` entry 24,000 including the
@@ -74,6 +86,8 @@ details after an upgrade: a later release may fix what a note works around.
   shrink a digest, never a full document. Check that `coverage` is `complete`
   for every packet before the first paid call. Near the 90k cap pass
   `--timeout 1800`.
+- **Distinguish verdict text from parser acceptance.** A reviewer can write a single `**Verdict: REVISE BEFORE USE**` and an older gate can report null/exit 2 because a Markdown emphasis marker preceded the label. Prove the exact raw line, retain the unmodified machine receipt, and triage a clear non-approval without repeating inference for formatting; from 1.2.19 the parser tolerates emphasis markers. Ask for one unadorned `VERDICT: ...` line in future packets; never convert a prose ruling into a machine PASS.
+
 - **A complete packet is not dependency-complete source.** A complete diff can
   omit the unchanged lock construction, worker shutdown, defaults and caller
   contracts the reviewer needs. Include that closure and real test output, or
@@ -157,6 +171,8 @@ details after an upgrade: a later release may fix what a note works around.
   probe that answers, is a wedged generation: keep its files under a failed name
   and rerun the identical packet once. Two consecutive full-timeout stalls mean
   the task is too big; split it into smaller reviews.
+- **A CLI can exit nonzero AFTER a successful reviewer call.** If citation verification recurses into a missing or overlong dependency path, the wrapper reports failure while the model answered. Join the exact attempt and its successful route outcome by run id, then recover only that run's assistant reply from the bound session. Check API/tool counters and saved effort before attributing it; preserve the failed wrapper output and missing JSON separately. Recovered text is advisory, not a completed citation gate — and never repeat a paid call solely to replace a post-inference reporting failure.
+
 - **Match late notices to their run before acting on them.** A background
   process's exit notice can arrive long after the run was handled, and a replayed
   tool result can describe an earlier packet. Compare its run id and the packet

@@ -33,7 +33,7 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 # --------------------------------------------------------------------------
 # The footer, exactly as SKILL.md specifies it.
@@ -46,8 +46,14 @@ FOOTER_STRICT = re.compile(
 # A footer ATTEMPT: a "Verified:" line however decorated (bold, bullet,
 # heading). Used to tell "drifted out of format" apart from "absent entirely",
 # because those are different failures with different fixes.
+# The decoration prefix is a flat character class, NOT a nested quantifier:
+# the earlier (?:[*_#>\-]+[ \t]*)* form catastrophically backtracked on any
+# input containing a long decorative run (e.g. a "# ----------" comment
+# divider) that never reaches "Verified:", hanging the gate on legitimate
+# artefacts and responses. Class chars and whitespace are disjoint, so the
+# flattened form matches the same strings with only linear backtracking.
 FOOTER_LOOSE = re.compile(
-    r"^[ \t]*(?:[*_#>\-]+[ \t]*)*\**[ \t]*Verified[ \t]*:",
+    r"^[ \t]*(?:[*_#>\-][ \t]*)*\**[ \t]*Verified[ \t]*:",
     re.IGNORECASE | re.MULTILINE,
 )
 
@@ -259,6 +265,28 @@ def check_ready_claim(prose: str, tier: int) -> list:
     return out
 
 
+def _cjk_findings(text: str, where: str, max_hits: int = 10) -> list:
+    """Full-range script-drift scan shared by artefact and response paths."""
+    out = []
+    hits = 0
+    for m in CJK_FULL.finditer(text):
+        ch = m.group(0)
+        narrow_would_miss = not CJK_NARROW.match(ch)
+        out.append(Finding(
+            "CRITICAL", "cjk-drift", where,
+            "line {} contains U+{:04X} {!r}{}".format(
+                _line_of(text, m.start()), ord(ch), ch,
+                "  (a [\\u4e00-\\u9fff] class would MISS this)"
+                if narrow_would_miss else "")))
+        hits += 1
+        if hits >= max_hits:
+            out.append(Finding(
+                "INFO", "cjk-drift", where,
+                "further drift hits suppressed after {}".format(max_hits)))
+            break
+    return out
+
+
 def check_artefact(path: Path, max_hits: int = 10) -> list:
     """Client-facing artefacts: no script drift, and no footer leaked in."""
     out = []
@@ -268,22 +296,7 @@ def check_artefact(path: Path, max_hits: int = 10) -> list:
         out.append(Finding("HIGH", "unreadable", str(path), str(exc)))
         return out
 
-    hits = 0
-    for m in CJK_FULL.finditer(text):
-        ch = m.group(0)
-        narrow_would_miss = not CJK_NARROW.match(ch)
-        out.append(Finding(
-            "CRITICAL", "cjk-drift", path.name,
-            "line {} contains U+{:04X} {!r}{}".format(
-                _line_of(text, m.start()), ord(ch), ch,
-                "  (a [\\u4e00-\\u9fff] class would MISS this)"
-                if narrow_would_miss else "")))
-        hits += 1
-        if hits >= max_hits:
-            out.append(Finding(
-                "INFO", "cjk-drift", path.name,
-                "further drift hits suppressed after {}".format(max_hits)))
-            break
+    out += _cjk_findings(text, path.name, max_hits)
 
     artefact_prose = strip_quoted(text)
     if FOOTER_STRICT.search(artefact_prose) or FOOTER_LOOSE.search(artefact_prose):
@@ -314,6 +327,16 @@ def run(response_path, artefacts, tier: int) -> list:
             prose = strip_quoted(response)
             findings += check_footer(prose, tier)
             findings += check_ready_claim(prose, tier)
+            # The language check is mandatory at every tier, and a drifted
+            # reply is as much a defect as a drifted artefact. Until 1.0.3
+            # only --artefact scanned for drift, so a response-only run
+            # passed prose the artefact path would have blocked
+            # (field-verified: a two-character drift control passed the
+            # response-only CLI while the artefact control failed).
+            # Quoted/fenced regions are stripped first: user text or code
+            # quoted in a reply is not the model's own drift, and flagging
+            # it would manufacture findings.
+            findings += _cjk_findings(prose, "response")
     for a in artefacts or []:
         findings += check_artefact(Path(a))
     return findings
@@ -347,7 +370,22 @@ def record_run(log_path, tier: int, findings: list, blocking: list,
         pass
 
 
+def _utf8_stdio() -> None:
+    """Emit UTF-8 whatever the console or pipe encoding.
+
+    On Windows a piped stdout defaults to the ANSI code page (cp1252), so `--json` consumers
+    received non-UTF-8 bytes and printing a CJK finding raised UnicodeEncodeError: the gate
+    crashed on exactly the drift it exists to catch (measured on a Windows agent, Python 3.14).
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass  # a replaced or detached stream: leave it as the caller set it
+
+
 def main(argv=None) -> int:
+    _utf8_stdio()
     p = argparse.ArgumentParser(
         prog="quality_gate.py",
         description="Enforcement gate for the quality-guard skill.",
