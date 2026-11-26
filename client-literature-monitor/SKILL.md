@@ -1,9 +1,9 @@
 ---
 name: client-literature-monitor
-version: 0.2.2
+version: 0.2.3
 author: justin
 license: MIT
-description: Use when a business client's case files (flagged analytes, topics, keywords) should drive a recurring literature sweep — PubMed per client, new-items-only digests, silent when nothing new. Built for one metabolic-health practice (name withheld); generalisable to any client with structured case data.
+description: PubMed sweeps driven by client case files; new items only.
 metadata:
   hermes:
     tags: [literature, pubmed, monitoring, client-automation, cron]
@@ -20,8 +20,9 @@ plain JSON seen-set beside the case files.
 
 ## When to Use
 
-- A client engagement produces case records with flagged/abnormal markers (Theorem
-  Metabolic: hormone panels with out-of-range analytes).
+- Use when a business client's case files (flagged analytes, topics, keywords) should drive a recurring literature sweep — PubMed per client, new-items-only digests, silent when nothing new. Built for one metabolic-health practice; generalisable to any client with structured case data.
+- A client engagement produces case records with flagged/abnormal markers (for example a
+  metabolic-health practice: hormone panels with out-of-range analytes).
 - The client (or you) should know when new published evidence touches their flags.
 - Extending an existing client box: point `CLIENTS_ROOT` at that box's case directory.
 

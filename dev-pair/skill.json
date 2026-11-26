@@ -8,8 +8,7 @@
     "entrypoint": "devpair.py",
     "files": [
         "devpair.py",
-        "test_devpair.py",
-        "scripts/split_packet.py"
+        "test_devpair.py"
     ],
     "verify": "test_devpair.py",
     "needs_reviewer_config": true,
@@ -26,6 +25,10 @@
     "skill_files": [
         "references/field-notes.md",
         "references/offline-assessment.md",
-        "references/opus_bridge.py"
+        "references/opus_bridge.py",
+        "scripts/split_packet.py",
+        "scripts/stub_rehearsal.py",
+        "scripts/test_stub_rehearsal.py",
+        "references/orchestrated-fix-rounds.md"
     ]
 }

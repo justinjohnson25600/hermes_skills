@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.4 — 2026-11-26
+- Description is one sentence of at most 60 characters (the skill index clips longer ones); the trigger text it carried moved into a `## When to Use` section, nothing dropped (Hermes skill linter).
+
 ## 0.3.3 — 2026-11-15
 - Security redaction: node names genericized in experiments/receipts and verifier comment; no functional change.
 

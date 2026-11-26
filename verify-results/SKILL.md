@@ -1,6 +1,6 @@
 ---
 name: verify-results
-description: "Structured post-hoc critique of finished work — code, documents, or answers. Six passes producing severity-rated, labelled findings and a verdict of APPROVE / APPROVE WITH MINOR EDITS / REVISE BEFORE USE / DO NOT USE. Use when asked to verify, critique, audit, or second-opinion something that already exists."
+description: Six-pass critique of finished work, with a verdict.
 version: 0.0.13
 author: Hermes Agent
 license: MIT
@@ -15,6 +15,10 @@ metadata:
 
 Critique work that **already exists**, to the standard of a senior professional
 reviewing it before it is merged, deployed, published, sent, or relied upon.
+
+## When to Use
+
+Use when asked to verify, critique, audit, or second-opinion something that already exists: code, documents, or answers. Six passes produce severity-rated, labelled findings and a verdict of APPROVE / APPROVE WITH MINOR EDITS / REVISE BEFORE USE / DO NOT USE.
 
 **Triggers.** "verify this", "critique this", "review this work", "check this for
 hallucinations", "audit this output", "is this right", "what's wrong with this",

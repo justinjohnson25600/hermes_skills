@@ -1,6 +1,8 @@
 ---
 name: llm-council
-description: Use when the user asks for a council, second opinions, a debate, or multi-perspective deliberation on a question — or when a decision is high-stakes, contested, or ambiguous enough that a single answer risks being confidently wrong or sycophantic. Triggers include "/council", "council", "get multiple opinions", "stress-test this idea", "am I right about", "devil's advocate", "should I".
+description: Multi-model council deliberation that preserves dissent.
+author: Justin Johnson, Hermes Agent
+license: MIT
 version: 1.0.4
 platforms: [macos, linux, windows]
 metadata:
@@ -10,6 +12,10 @@ metadata:
 ---
 
 # LLM Council
+
+## When to Use
+
+Use when the user asks for a council, second opinions, a debate, or multi-perspective deliberation on a question — or when a decision is high-stakes, contested, or ambiguous enough that a single answer risks being confidently wrong or sycophantic. Triggers include "/council", "council", "get multiple opinions", "stress-test this idea", "am I right about", "devil's advocate", "should I".
 
 ## Overview
 

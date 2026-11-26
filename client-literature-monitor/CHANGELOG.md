@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 — 2026-11-26
+- Description is one sentence of at most 60 characters (the skill index clips longer ones); the trigger text it carried moved into a `## When to Use` section, nothing dropped (Hermes skill linter).
+- A client's practice name is replaced with a neutral example in SKILL.md (it was named although the description said withheld).
+
 ## 0.2.2 — 2026-11-15
 - Security redaction: practice name, digest address, cron id and node names genericized; no functional change.
 

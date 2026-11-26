@@ -12,7 +12,7 @@ Common in real stacks: application code needing a hosted database, mail through 
 
 - Run everything that *can* run: syntax (`php -l` for PHP, `python -m py_compile` for Python), static analysis, unit-testable logic extracted and executed, `composer.json`/`package.json`/`pyproject.toml` dependency sanity.
 - For the remainder, state precisely what was and wasn't executed in the footer: "syntax-checked and logic unit-tested locally; SMTP path untested — requires live mail config."
-- Never present partial checks as end-to-end verification. Name the executed layer and the remaining gate separately; Justin may deploy what the response appears to approve.
+- Never present partial checks as end-to-end verification. Name the executed layer and the remaining gate separately; the user may deploy what the response appears to approve.
 
 ## Cross-process helper programs
 
@@ -104,9 +104,9 @@ A local web UI or API server is "running" only after a fresh-process probe. Laun
 - **Thinly documented platforms** (hosting/control panels, self-managed servers) — documentation is thin and version-dependent. If a claim rests on platform-specific behaviour that can't be verified, flag it and recommend an empirical test on the server rather than asserting.
 - **Database dialects** — verify dialect-specific SQL against the right engine (PostgreSQL vs MySQL vs SQLite); don't assume another engine's semantics carry over.
 
-## Claims sourced from Justin's own prior work
+## Claims sourced from the user's own prior work
 
-A figure from an earlier Theorem report, a config from a past conversation, a decision recorded in memory: these count as user-supplied material (top of the evidence order) **only if actually re-read in this session**. A remembered version of Justin's own data is still a memory, and memories drift. If it can't be retrieved, mark it `[ASSUMPTION]`.
+A figure from an earlier report, a config from a past conversation, a decision recorded in memory: these count as user-supplied material (top of the evidence order) **only if actually re-read in this session**. A remembered version of the user's own data is still a memory, and memories drift. If it can't be retrieved, mark it `[ASSUMPTION]`.
 
 ## When search results conflict
 
@@ -114,4 +114,4 @@ Two sources disagreeing is information, not noise. Prefer primary over secondary
 
 ## What does NOT need verification
 
-Don't burn tool calls on: stable fundamentals (how HTTP works, SQL join semantics), arithmetic the sandbox can confirm in one line, matters of judgement or style, or claims Justin supplied this session and that were read directly. Over-verification is its own failure mode — it adds latency and noise without adding truth.
+Don't burn tool calls on: stable fundamentals (how HTTP works, SQL join semantics), arithmetic the sandbox can confirm in one line, matters of judgement or style, or claims the user supplied this session and that were read directly. Over-verification is its own failure mode — it adds latency and noise without adding truth.

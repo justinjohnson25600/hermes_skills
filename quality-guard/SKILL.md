@@ -3,6 +3,12 @@ name: quality-guard
 version: 1.0.8
 platforms: [macos, windows, linux]
 description: Use before delivering deployable or relied-upon work.
+author: Justin Johnson, Hermes Agent
+license: MIT
+metadata:
+  hermes:
+    tags: [verification, quality, pre-delivery, evidence]
+    related_skills: [verify-results, dev-pair]
 ---
 
 # Quality Guard — Pre-Delivery Verification Gate
@@ -15,7 +21,7 @@ It is a gate, not a checklist. A deliverable that fails the gate is never presen
 
 ## When to Use
 
-Use for Tier 3 relied-upon deliverables below, and when Justin asks for the quality guardrail, pre-answer validation, a hallucination check before answering, or production-ready, publication-ready or client-ready work. Keep British English throughout. Routine internal drafts do not trigger this gate; completed-work critiques and domain-owned report gates follow the lane demarcation below.
+Use for Tier 3 relied-upon deliverables below, and when the user asks for the quality guardrail, pre-answer validation, a hallucination check before answering, or production-ready, publication-ready or client-ready work. Keep British English throughout. Routine internal drafts do not trigger this gate; completed-work critiques and domain-owned report gates follow the lane demarcation below.
 
 ## Lane demarcation
 
@@ -24,7 +30,7 @@ Two skills share one vocabulary and split the timeline:
 - **quality-guard (this skill)** runs *before* output exists — it shapes and verifies the deliverable during production.
 - **verify-results** runs *after* output exists — a six-pass structured critique of work already on the table.
 
-If Justin asks for a critique, review, or audit of something already written, hand off to verify-results. If a Theorem report build is in flight, stand down entirely — report-completeness-contract and its sibling gates are the authority there, and double-gating wastes tokens and time.
+If the user asks for a critique, review, or audit of something already written, hand off to verify-results. If a domain-specific report build with its own release gates is in flight, stand down entirely — those gates are the authority there, and double-gating wastes tokens and time.
 
 ## Risk tiers
 
@@ -107,7 +113,7 @@ When a check fails, escalate in this order. Do not skip steps and do not stall o
 
 1. **Verify** — take the action above.
 2. **Qualify** — if unverifiable (including when a required tool or connector is unavailable this session), mark it with the shared labels: `[UNSUPPORTED CLAIM]`, `[ASSUMPTION]`, `[LIKELY ISSUE]`, `[SAFETY/COMPLIANCE]` — a deliberate subset of verify-results' full vocabulary; `[VERIFIED ERROR]` and `[STYLE/CLARITY]` rarely apply pre-delivery because such findings are simply fixed.
-3. **Ask** — if the unverified claim is load-bearing (the deliverable is wrong or dangerous without it), ask Justin one focused question rather than guessing.
+3. **Ask** — if the unverified claim is load-bearing (the deliverable is wrong or dangerous without it), ask the user one focused question rather than guessing.
 4. **Deliver flagged** — if proceeding anyway, deliver with the limitation stated plainly — and **never label the output production-ready, client-ready, or publication-ready**. That final rule is the actual guardrail; everything above it is process.
 
 **Unattended runs.** Step 3 assumes someone is there to answer. In a cron job, a batch run, or any context with no operator, there is no one to ask — so step 3 does not apply and you go straight to step 4: deliver flagged, with the limitation stated, and never labelled ready. A gate whose only escalation is a question it cannot ask is not a gate.
@@ -137,7 +143,7 @@ Unverified: <claims that could not be checked, or "none">
 Assumptions: <assumptions relied upon, or "none">
 ```
 
-**Placement rule:** the footer — and any inline `[UNSUPPORTED CLAIM]`-style labels — belong in the chat response accompanying delivery, or inside internal/technical deliverables. They must **never** appear inside a client-facing artefact (an HTML report, a published page, a document the client reads). The client sees clean work; Justin sees the verification record alongside it.
+**Placement rule:** the footer — and any inline `[UNSUPPORTED CLAIM]`-style labels — belong in the chat response accompanying delivery, or inside internal/technical deliverables. They must **never** appear inside a client-facing artefact (an HTML report, a published page, a document the client reads). The client sees clean work; the user sees the verification record alongside it.
 
 **Classify checker inputs correctly.** `--artefact` always applies client-facing placement rules, even to Markdown. Check an internal technical hand-off that legitimately contains its verification footer via `--response` in a separate invocation; this checks both the footer and language rather than falsely classifying the hand-off as client-facing. Keep the original failed run in the log; do not delete a required technical footer or weaken the checker merely to obtain green.
 
@@ -158,4 +164,4 @@ When both run on the same deliverable: quality-guard verifies facts first, human
 
 ## Reference
 
-For the fuller claim-type → action mapping, including edge cases (mixed-tier documents, code that spans local and Plesk-only behaviour, claims sourced from Justin's own prior reports), read `references/verification-actions.md`.
+For the fuller claim-type → action mapping, including edge cases (mixed-tier documents, code that spans local and Plesk-only behaviour, claims sourced from the user's own prior reports), read `references/verification-actions.md`.

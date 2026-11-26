@@ -7,6 +7,8 @@ Semver, newest first. Patch increments (+0.0.1) per published change.
 - New `references/`: `preflight-and-spend.md`, `packet-discipline.md`, `direct-routes.md`, `runtime-usage.md`, `evidence-adjudication.md`.
 - Restores the sources line behind SKILL.md's endorsement figure (README).
 - Version is +0.0.1 on the last published release. Unpublished field copies may carry the same label with different text; FleetOps tooling classifies copies by published blob, never by label.
+- Description is one sentence of at most 60 characters (the skill index clips longer ones); the trigger text it carried moved into a `## When to Use` section, nothing dropped (Hermes skill linter).
+- Frontmatter gains `author` and `license` (MIT, as the repository).
 
 ## 1.0.3 — 2026-11-02
 - SKILL.md synced from honed live copy.
