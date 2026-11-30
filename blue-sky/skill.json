@@ -1,0 +1,21 @@
+{
+  "name": "blue-sky",
+  "version": "0.0.6",
+  "category": "autonomous-ai-agents",
+  "description": "Use when goals seem blocked or need new possibilities.",
+  "author": "Justin Johnson, Hermes Agent",
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "skill_files": [
+    "README.md",
+    "CHANGELOG.md",
+    "skill.json",
+    "references/examples.md",
+    "references/evaluation.md",
+    "test_blue_sky.py"
+  ],
+  "verify_skill": "test_blue_sky.py"
+}

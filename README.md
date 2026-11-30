@@ -8,6 +8,7 @@ Each folder is one installable skill: a `SKILL.md` (frontmatter + instructions t
 
 | Skill | Version | What it does |
 |---|---|---|
+| [blue-sky](blue-sky/) | 0.0.6 | Use when goals seem blocked or need new possibilities. |
 | [dev-pair](dev-pair/) | 1.2.19 | Second-opinion code review / critique from a *different* LLM than the one doing the work — supervisory pair-programming across model families. **User-invoked only** (ledger + daily cap enforce it); you choose the reviewing model |
 | [llm-council](llm-council/) | 1.0.4 | Multi-model council: independent opinions, anonymised peer review, chairman synthesis that keeps dissent. Ships the protocol plus patches for the `hermes-council` plugin runtime (opt-in strict protocol, egress redaction, stake-weighted flaws) |
 | [senior-dev-prompt](senior-dev-prompt/) | 0.0.7 | Turns a rough build request into a senior-developer brief: requirements, risk safeguards, checkable acceptance criteria and a workflow sized to the job (superpowers, GSD or inline steps). Optional review by other model families through dev-pair, and tool suggestions you choose to install. Writes the brief, never the build |
