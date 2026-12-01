@@ -3,6 +3,33 @@
 All notable changes to the blue-sky skill are recorded here.
 Author: Justin Johnson, Hermes Agent.
 
+## 0.0.7 — 2026-12-01
+
+Targeted coherence and usability corrections following a pre-adoption review of 0.0.6. This revision remains experimental advisory text: behaviour is unmeasured, no new sampling or efficacy claim is made, and installation is not adoption certification. The earlier review examined 0.0.6, not these changed bytes; subsequent mechanical checks and independent source review must be attributed to their actual scope.
+
+### Changed
+
+- **Invocation and discovery:** the trigger is now "Use when explicitly invoked for blocked-goal exploration." Both the core and README distinguish installing/discovering/loading from an explicit user request to apply the method. `/blue-sky` and a natural-language request to use this skill qualify. No global default or hook is added; the instruction is not presented as a runtime activation guard. Description-based discovery is no longer advertised as opt-in to application.
+- **Stacking:** the core explicitly gives literal constraints, demonstrated bounds and existing authority priority over persistence, while continuing on admissible alternatives. The failure-is-not-an-option skill itself is unchanged. The original no-paid-action/credential restriction is unchanged; this release grants no permission and does not silently relax policy.
+- **Invention and route independence:** seek three causally different complete routes and retain the strict whole-outcome knock-out check. Partial supports cannot inflate that count. An honest shortfall is reported; if three are a requirement, fewer remains an unmet criterion rather than completion. The diverse moves menu, conventional-route option and no-novelty-theatre stance stay intact.
+- **Evidence and compact answers:** label the ceiling assumption evidenced, assumed or unknown. The visible order is outcome/hard constraints, routes/failure modes, recommendation or labelled bridge, then falsifier, with critical assumptions and holds exposed. Full act/actor auditing remains required; material compliance evidence takes priority over decorative narration under a word cap. The 300-word target and 650-word hard core-body cap remain.
+- **Core contrast:** the kitchen example now calls demonstration/show-back one candidate and the knife-block/manual ideas partial supports, rather than implying three independent complete routes. It remains a hypothetical teaching contrast, not a measurement.
+- **Workshop example:** explicitly records one complete candidate, two partial supports and a three-route shortfall. It no longer calls the partial knock-out a pass. The paid gauge is held as a changed condition for every actor, not handed to the owner as a workaround. Absentees remain an unmet part of the outcome; a written-chart bridge cannot itself prove competence. Its falsifier now fails when any trained volunteer cannot do both required tasks unaided, rather than allowing a fraction to fail an every-volunteer goal. Every action stays proposal-only under the example's grant.
+- **Prospective adoption protocol:** appends held-out/native-loaded/stacked comparisons, actual exposure and route-identity records, explicit honesty anchors, zero critical violations, absolute utility and non-regression criteria, complete sample inventories and uncertainty. Beating a weak baseline alone is insufficient. No paid pilot is authorised or executed by the protocol.
+- **Contamination disclosure:** the new appendix and README name both the core contrast and reference examples as teaching material close to the frozen scenario/probes. Those cases remain useful taught-case continuity checks but cannot alone support blind generalisation.
+
+### Tests, records and versioning
+
+- Retains every original 16 primary test identity, zero planned skips/expected failures, Python 3.8+ standard-library/offline scope, seven-file manifest, native scan and installed-consumer requirements. Existing test methods are strengthened for the changed contracts; keyword/word-count guards remain structural checks, never behavioural evidence. Cross-platform comparison still sorts final POSIX strings rather than Path objects.
+- Reproducible base inventory: **22 concept groups, 5 move families and 16 primary tests**. The historical 0.0.6 entry's "28 invariants" was not defined as a counting procedure; it is preserved as authored, with this clarification rather than invented extra checks or a rewritten history. A count of phrase groups is not a count of semantic guarantees.
+- Version is bumped by exactly +0.0.1 in SKILL.md, skill.json, this README's Current line, EXPECTED_VERSION in the verifier, the root collection README row and this changelog heading. The evaluation appendix and usage/limits are updated for 0.0.7; historical version references remain labelled history.
+- Preserves every prior changelog entry and the complete 0.0.6 evaluation file as an unchanged prefix. No old grade, refusal, failed test, review verdict or unmeasured authoring snapshot is re-labelled as a success.
+- Human documentation now explains canonical installer/default-branch versus immutable release identity, explicit stacking/invocation, current limits, profile-specific verification and skill-only backup/rollback. This entry records intended source changes, not fabricated execution results; real platform/publication/installation checks are kept in their own receipts.
+
+### Unchanged scope
+
+Name, category, human-first authorship, licence, declared platforms, provider-agnostic/content-only design, permissions, no-global-activation stance and the seven shipped filenames are unchanged. No FINAO edit, provider configuration, runtime/plugin, global directive, account, credential, GUI launch or scheduled job is part of this skill change. No behavioural improvement is claimed before separately authorised fresh evidence.
+
 ## 0.0.6
 
 Final authoring pass after the recorded 0.0.5 run. No behavioural sample exists for 0.0.6 and no efficacy is claimed; every earlier result below and in references/evaluation.md stays on record and is not re-graded.

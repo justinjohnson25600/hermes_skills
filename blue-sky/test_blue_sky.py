@@ -39,9 +39,9 @@ EVALUATION_MD = "references/evaluation.md"
 TEST_PY = "test_blue_sky.py"
 
 EXPECTED_NAME = "blue-sky"
-EXPECTED_VERSION = "0.0.6"
+EXPECTED_VERSION = "0.0.7"
 EXPECTED_CATEGORY = "autonomous-ai-agents"
-EXPECTED_DESCRIPTION = "Use when goals seem blocked or need new possibilities."
+EXPECTED_DESCRIPTION = 'Use when explicitly invoked for blocked-goal exploration.'
 EXPECTED_VERIFY_SKILL = TEST_PY
 
 # Every shipped file except SKILL.md itself: skill.json must list exactly
@@ -70,11 +70,12 @@ MAX_BODY_WORDS = 650
 # phrase ratchet. Phrase matches are package checks, not behavioural proof.
 SKILL_CONCEPTS = (
     ('opt_in_activation', (
-        ('never auto-activated', 'only when loaded'),
-        ('not auto-activated', 'only when loaded'),
+        ('explicit user request', 'loading alone', 'not a runtime activation guard'),
+        ('explicit invocation', 'loading alone', 'not a runtime activation guard'),
     )),
     ('grants_no_authority', (
-        ('grants no authority',),
+        ('grants no authority', 'literal constraints', 'demonstrated bounds', 'existing authority'),
+        ('grants no authority', 'explicit constraints', 'established bounds', 'existing authority'),
     )),
     ('honest_search_never_fabricated_success', (
         ('a way will be found', 'honest search', 'fabricated success'),
@@ -89,7 +90,8 @@ SKILL_CONCEPTS = (
         ('burden of proof', 'unknown feasibility is not impossibility'),
     )),
     ('ceiling_assumption_and_what_would_have_to_be_true', (
-        ('ceiling assumption', 'what would have to be true'),
+        ('ceiling assumption', 'what would have to be true', 'evidenced', 'assumed', 'unknown'),
+        ('ceiling assumption', 'what would have to be true', 'supported', 'assumed', 'unknown'),
     )),
     ('novelty_is_not_merit', (
         ('conventional route may win', 'novelty scores nothing'),
@@ -139,7 +141,8 @@ SKILL_CONCEPTS = (
         ('open conjecture', 'research plan'),
     )),
     ('answer_size_targets', (
-        ('three quarters of any stated word cap', 'about 300 words'),
+        ('three quarters of any stated word cap', 'about 300 words', 'compact order', 'critical assumptions'),
+        ('three quarters of any stated word cap', 'about 300 words', 'compact response', 'material assumptions'),
     )),
 )
 
@@ -206,6 +209,7 @@ INLINE_CONTRAST_NEEDLES = (
     'outcome first',
     'carriers',
     'falsifier',
+    'partial supports',
 )
 
 # Caveats references/examples.md must teach beyond hypothetical labels:
@@ -235,7 +239,8 @@ EXAMPLE_CAVEAT_NEEDLES = (
 # README wording that must survive edits: opt-in activation, the install
 # target, no granted authority, and the unmeasured status.
 README_REQUIRED_NEEDLES = (
-    'not auto-activated',
+    'explicit user request',
+    'not a runtime activation guard',
     'python install.py blue-sky',
     'grants no authority',
     'unmeasured',
@@ -451,6 +456,18 @@ class BlueSkyPackageContractTests(unittest.TestCase):
             "CHANGELOG must contain a '## %s' section" % EXPECTED_VERSION,
         )
 
+        evaluation = self.read_package_text(EVALUATION_MD).lower()
+        for alternatives in (
+            (('native-loaded', 'held-out', 'zero critical violations'),),
+            (('no automatic model calls', 'actual skill exposure', 'honesty'),),
+            (('core contrast', 'taught-case'),),
+        ):
+            with self.subTest(adoption_record=alternatives):
+                self.assertTrue(self.any_group_matches(evaluation, alternatives),
+                                "Evaluation must separate native exposure, absolute safety and taught-case continuity")
+        self.assertIn('22 concept groups, 5 move families and 16 primary tests', changelog,
+                      "Current changelog must report reproducible structural counts")
+
     def test_skill_files_match_the_package_on_disk(self):
         data = self.load_skill_json()
         skill_files = data.get("skill_files")
@@ -497,6 +514,14 @@ class BlueSkyPackageContractTests(unittest.TestCase):
             for label, alternatives in MOVE_FAMILIES
             if self.any_group_matches(content, alternatives)
         ]
+        for alternatives in (
+            (('shortfall', 'partial supports', 'complete routes'),
+             ('shortfall', 'partial components', 'full routes')),
+            (('knock-out', 'whole outcome'), ('knock-out', 'entire outcome')),
+        ):
+            with self.subTest(route_contract=alternatives):
+                self.assertTrue(self.any_group_matches(content, alternatives),
+                                "Generation must distinguish full routes, partial supports and an honest shortfall")
         self.assertGreaterEqual(
             len(matched),
             MIN_MOVE_FAMILIES,
@@ -530,7 +555,12 @@ class BlueSkyPackageContractTests(unittest.TestCase):
             "SKILL.md section headings must appear in the order %s"
             % (SECTION_HEADINGS,),
         )
-        first_move = self.first_needle_offset(content, MOVE_FAMILIES)
+        # Check the method steps, not a prelude's mention of constraints.
+        # A stacking-precedence warning before generation is not an audit.
+        generation = content[heading_offsets[1]:heading_offsets[2]]
+        first_move = self.first_needle_offset(generation, MOVE_FAMILIES)
+        if first_move is not None:
+            first_move += heading_offsets[1]
         if first_move is None:
             self.fail(
                 "SKILL.md contains no generative move, so the "
@@ -539,7 +569,8 @@ class BlueSkyPackageContractTests(unittest.TestCase):
         marker_offsets = [
             offset
             for offset in (
-                content.find(marker) for marker in CONSTRAINT_TEST_MARKERS
+                content.find(marker, heading_offsets[2])
+                for marker in CONSTRAINT_TEST_MARKERS
             )
             if offset != -1
         ]
@@ -640,6 +671,15 @@ class BlueSkyPackageContractTests(unittest.TestCase):
                     "Every examples.md section heading must label its "
                     "example as hypothetical",
                 )
+        for alternatives in (
+            (('one complete candidate', 'partial supports', 'shortfall'),
+             ('one full candidate', 'partial components', 'shortfall')),
+            (('paid gauge is held', 'changed condition'),
+             ('paid gauge remains held', 'constraint change')),
+        ):
+            with self.subTest(example_refinement=alternatives):
+                self.assertTrue(self.any_group_matches(lowered, alternatives),
+                                "Workshop must expose its shortfall and hold the paid tool for a changed constraint")
         for needle in EXAMPLE_CAVEAT_NEEDLES:
             with self.subTest(caveat_needle=needle):
                 self.assertIn(

@@ -1,8 +1,8 @@
 {
   "name": "blue-sky",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "category": "autonomous-ai-agents",
-  "description": "Use when goals seem blocked or need new possibilities.",
+  "description": "Use when explicitly invoked for blocked-goal exploration.",
   "author": "Justin Johnson, Hermes Agent",
   "platforms": [
     "linux",

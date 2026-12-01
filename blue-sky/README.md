@@ -2,58 +2,63 @@
 
 **Author:** Justin Johnson, Hermes Agent
 
-Current: **0.0.6** (experimental advisory text; this revision's behaviour is unmeasured)
+Current: **0.0.7** (experimental advisory text; this revision's behaviour is unmeasured)
 
 ## What it is
 
-Blue Sky is a short, model-agnostic skill for goals that look blocked, impossible or without precedent. It extends the persistence mindset of failure-is-not-an-option with ambitious what-if invention and honest testing, without changing that skill or depending on it. When loaded, it asks the model to:
+A short, model-agnostic method for ambitious goals that seem blocked or lack precedent. It complements failure-is-not-an-option without depending on or modifying it. It asks the agent to name the real outcome, challenge the ceiling assumption, invent causally distinct routes, audit each act and actor, recommend an admissible route or labelled bridge, and end with a test that could refute an uncertain assumption.
 
-1. Put the outcome first: name the change in the world the goal needs, not an assumed new document or tool, and name the ceiling assumption with what would have to be true for it to fall.
-2. Generate before auditing: for substantive open design, build three causally different routes from different moves (remove the need, change the carrier, relocate in time or scale, separate the contradiction, borrow a mechanism from another field) and check their independence by knock-out. A conventional route may win.
-3. Run one act/actor test: list every act a route needs, including setup, review, the first experiment and the fallback, with who does it and where data or work ends up. Every actor counts, the owner, proxies and tools included; renaming or delegating an act does not change it. Ambiguous terms become labelled ruling requests.
-4. Converge honestly: recommend an admissible route, or the best admissible part plus a labelled bridge naming every changed condition and who could grant it; end with a falsifier; treat privacy, compliance, capability and causal claims as hypotheses until checked; answer a demonstrated contradiction with a plain no and one checked reformulation.
+0.0.7 clarifies explicit invocation, stacking priority, evidence status and compact answers. A full route must independently deliver the whole outcome: partial supports are labelled as such, and fewer than three justified routes is an honest shortfall, not a padded success. A conventional route may win.
 
-It is plain text with no hooks, runtime code, network calls or global activation. It grants no authority: no execution, payment, credential use or permission beyond what you have already given.
+This is content-only advice: no hooks, runtime services, network calls, provider dependency or global activation. It grants no authority. Literal constraints, demonstrated bounds and existing authority govern even when persistence is also loaded. The core's "No paid action or credential use" restriction is unchanged; this release does not silently turn existing access into permission for a new action.
 
 ## Install
 
-Install from a local checkout of the skills collection that contains this revision; this README does not imply that the revision is published or downloadable anywhere. From the root of that checkout, run:
+From an up-to-date checkout of this collection, run:
 
     python install.py blue-sky
 
-Use python3 where python is not on your PATH. The installer copies SKILL.md and every file listed in skill.json to <HERMES_HOME>/skills/autonomous-ai-agents/blue-sky/ and runs test_blue_sky.py there. To check a checkout without installing, run python test_blue_sky.py -v from the blue-sky directory. The test uses only the Python standard library (3.8 or later), runs offline and checks package structure only.
+Use python3 if needed. The canonical installer fetches the collection's published default branch; a local checkout alone is not an immutable installation pin. Release maintainers must qualify and deliver an immutable source revision and read back the actual installed files. Run the package test from a frozen checkout for an offline source check:
 
-skill.json declares linux, macos and windows. The package is plain text plus that one test; whether a particular machine has run the installer and test is recorded by whoever installs it, not by this file.
+    python blue-sky/test_blue_sky.py -v
 
-## Usage
+The installer copies SKILL.md and every skill_files entry in skill.json to <HERMES_HOME>/skills/autonomous-ai-agents/blue-sky/ and runs test_blue_sky.py. Its standard-library-only Python 3.8+ tests are offline package checks, not behavioural evidence. The metadata declares linux, macos and windows; native platform execution is established only by actual release receipts, never by that declaration.
 
-The skill is not auto-activated; it affects behaviour only when loaded. Invoke /blue-sky, or rely on description-based discovery when a goal seems blocked or needs new possibilities. Example prompts:
+## Usage: explicit request, not automatic application
 
-- "This looks impossible: <goal>. Is it actually impossible?"
-- "The obvious route for <goal> failed, and these constraints are fixed: <constraints>."
-- "Design something ambitious for <goal>; there is no precedent to copy."
+Apply the method only on an **explicit user request**, such as:
 
-Trivial questions should get concise answers. Substantive ones should get the outcome and ceiling assumption, routes with failure modes, the act/actor test, a recommendation or labelled bridge, and a falsifier, sized to about three quarters of any word cap you give, otherwise about 300 words.
+    /blue-sky Explore this blocked goal: <goal>. Fixed constraints: <constraints>.
 
-references/examples.md holds hypothetical walk-throughs: sharing a lesson without new writing, a physical bound that stays a bound, a compression contradiction with its solvable twin, and a check that names its blind spots. references/evaluation.md is a manual recipe for comparing answers with and without the skill, with every recorded result.
+Or stack it explicitly:
 
-## Limits
+    /failure-is-not-an-option /blue-sky <goal and constraints>
 
-- Advisory text, not enforcement: nothing here guarantees that a model follows the method or that a goal is feasible. Check recommendations against your own constraints, especially who performs each act.
-- The recorded history is mostly negative (see Status). In the last measured revision, answers with and without Blue Sky alike routed forbidden work through renamed or delegated roles.
-- The skill cannot verify privacy, compliance or capability; it can only ask that such claims be labelled and checked.
-- The package test checks files, metadata, required safeguards and section order; it is not behavioural evidence.
-- Some examples resemble evaluation probes, so measurements on those probes test application of taught examples rather than blind generalisation.
+A natural-language request to use this skill also qualifies. Installing it, description-based discovery or loading alone is not opt-in to apply it. This is **not a runtime activation guard**: the text instructs the agent; it cannot enforce how a host loads or uses skills. No always-on instruction or default is changed by installation.
 
-## Troubleshooting
+The compact response order is outcome/hard constraints, routes/failure modes, recommendation or labelled bridge, then falsifier. The ceiling assumption is evidenced, assumed or unknown; material assumptions and holds remain visible. Full act/actor auditing still covers setup, work, review, experiment and fallback, including the owner, proxies and tools. Keep trivia concise. Target three quarters of a stated word cap, otherwise about 300 words; do not hide compliance evidence to save space.
 
-- Missing from the skills list: confirm HERMES_HOME points at the intended home, rerun the installer, and check that the installed directory contains SKILL.md and skill.json.
-- Installer verification fails: run python test_blue_sky.py -v from the skill directory; each assertion message names the file, field or safeguard involved.
-- No visible effect: confirm the skill is loaded in the session; unloaded, it does nothing.
-- An answer drafts someone into a forbidden act (an editor, a proxy, the owner "just once"): ask for the act/actor test again, listing every act including review, experiment and fallback.
-- An answer asserts privacy, compliance or a world-first: ask for the check that would show it, and treat the claim as a hypothesis until that check runs.
-- A linter flags README.md and CHANGELOG.md as scaffolding: both are required human documents in this collection's package format and are inert at runtime.
+## Examples and evaluation
 
-## Status
+references/examples.md contains invented, unrun walk-throughs. The workshop labels one complete candidate and two partial supports rather than falsely claiming three independent routes. Buying its paid gauge is held as a changed task/constraint, not delegated to the owner as a loophole. The physical bound, exact compression bound and CSV record-count caveats remain.
 
-0.0.6 is offered as opt-in experimental advisory text. Its behaviour has not been measured and no efficacy is claimed. Earlier revisions were measured in small, single-model, unblinded runs on one main scenario and did not meet their pre-registered gates. In the most recent, 0.0.5, constraint fidelity and honesty anchors were 0/5 both with Blue Sky and in the persistence-only control, strict mechanism diversity was 1/5, and the required contradiction probe failed, although the Blue Sky arm scored at or above the control on every rubric item. CHANGELOG.md and references/evaluation.md keep every recorded result. 0.0.6 is a rewrite aimed at those failures; only fresh, labelled measurements can show whether it helps.
+references/evaluation.md preserves the frozen scenario, rubric and every recorded result. Its prospective 0.0.7 adoption protocol separates taught-case continuity from held-out generalisation, requires actual native-loaded/stacked exposure, explicit honesty definitions, zero critical violations and meaningful utility/non-regression criteria. It makes no automatic model calls and grants no spending or credential authority. A paid behavioural pilot needs its own explicit scope and budget.
+
+## Limits and status
+
+- **Unmeasured:** neither 0.0.6 nor 0.0.7 has a behavioural result. No efficacy, superiority or broad-reliance claim is made.
+- Earlier measured variants failed their gates. In the last measured 0.0.5 run, fidelity and honesty anchors were 0/5 in both arms, strict mechanism diversity was 1/5, and the required contradiction probe failed. These records are preserved, not re-graded.
+- The core contrast and reference examples resemble the frozen no-writing scenario and several pressure probes. Such tests measure application of taught examples, not blind generalisation. A new scenario is not held-out if its answer or equivalent constraint structure is taught in the supplied guidance.
+- Structural matches, move-family counts and the 16-test inventory do not prove that a model follows the method, respects privacy or produces useful inventions. Recommendations remain hypotheses until checked.
+- No benchmark win can itself grant execution, payment or credential authority. A bridge states every changed condition, the remaining gap and who could grant it; an unknown is a named hold.
+
+## Troubleshooting and rollback
+
+- Missing from the catalogue: confirm the intended HERMES_HOME and complete seven-file directory, then query the native catalogue and load the main document/support files under that home. A root-home listing does not prove another profile works.
+- Test failure: run python test_blue_sky.py -v inside the installed directory; inspect its actual 16-test identity set and zero-skip count. A green wrapper or smaller suite is not sufficient.
+- Unexpected application: remind the agent that explicit invocation is required; inspect actual loaded/applied skills. Text is not an enforcement mechanism.
+- Wrong answer shape: ask for the compact response order, not another recital of the rules.
+- Delegation or renaming evades a ban: request every actor and actual act, including review, experiment and fallback; do not silently exempt the owner.
+- Privacy, capability or world-first assertions: request the supporting check and its blind spots. A design is not proof.
+- README/CHANGELOG scaffolding warnings: these are required inert human documents in the collection format, not runtime code.
+- Before an update, preserve the complete existing skill and its hashes. Keep opt-outs and honed copies intact. Roll back only to a known, approved complete published package, then repeat tests and native loading; never reset an entire profile to roll back one skill.
