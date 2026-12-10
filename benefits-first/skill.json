@@ -1,0 +1,21 @@
+{
+  "name": "benefits-first",
+  "version": "0.0.1",
+  "category": "productivity",
+  "description": "Marketing copy: rewrite features into benefits people buy.",
+  "author": "Justin Johnson, Hermes Agent",
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "skill_files": [
+    "README.md",
+    "CHANGELOG.md",
+    "skill.json",
+    "references/examples.md",
+    "scripts/verify_benefits_first.py"
+  ],
+  "verify_skill": "scripts/verify_benefits_first.py",
+  "next_step": "ask for it: \"rewrite this copy benefit-first: <paste copy>\""
+}

@@ -1,0 +1,84 @@
+# benefits-first
+
+Rewrites feature-led marketing copy into benefit-led copy — the transform an
+LLM applies when you ask it to make copy sell. People buy outcomes: what the
+product does *for them*. Most copy, including copy from strong models, stops
+at the feature or at a half-translation ("so you can switch speeds") that is
+still a feature in disguise. This skill gives the model a mechanical method
+for finishing the trip to the reader's life, and a guard list that catches
+the near-misses.
+
+## What it does
+
+When loaded, the skill makes the model:
+
+1. **Chain every feature** through Feature → Advantage → Benefit until the
+   last link lands on a buyer outcome (time, money, risk, effort, status,
+   feeling) — the "so-what until it hurts" engine, with a landing test that
+   kills pseudo-benefits.
+2. **Pick one dominant benefit** for the audience and lead with it, instead
+   of stacking equal-weight claims that sell nothing.
+3. **Gate every claim without inventing evidence** — facts come from the
+   brief or draft; quantified/causal promises get outcome evidence or, in
+   editorial drafts, a visible `[EVIDENCE NEEDED: …]` marker (publishable
+   copy gets the promise softened instead — markers are a human handover,
+   never a publish state).
+4. **Audit itself against a red-flag list** (pseudo-benefits, spec dumps,
+   seller-voice, evaluative adjective stacks, CTAs without a because) and
+   show the audit line in its reply.
+
+## Why
+
+"Features tell, benefits sell" is the oldest rule in copywriting and the
+most often skipped — by humans and by models. The method behind the skill is
+the standard FAB/FABE chain (Feature–Advantage–Benefit–Evidence) plus
+per-audience benefit-category selection; the skill's contribution is turning
+that into checkable steps a model actually follows, with worked before/after
+examples across three domains (local fitness service, B2B SaaS, e-commerce
+product bullets) in `references/examples.md`.
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/justinjohnson25600/hermes_skills/main/install.py | python3 - benefits-first
+```
+
+Or copy the folder into `~/.hermes/skills/productivity/benefits-first/`. The
+skill loads when a copywriting/persuasion task appears, or on asks like
+"rewrite this product description", "make this ad more persuasive",
+"improve this sales page".
+
+## Usage
+
+Ask for the rewrite with the copy pasted or referenced:
+
+- "Rewrite this landing page benefit-first: <copy>"
+- "This email is too feature-rich — fix it."
+- "Write a cold email for <product>, benefits first."
+
+If you have a brief with real numbers (trial results, benchmarks, prices),
+include it: evidence in, proof out. No brief? The copy still ships
+benefit-led, but quantified promises soften to what the copy itself
+supports — editorial drafts carry `[EVIDENCE NEEDED]` markers showing
+exactly which claims would strengthen with real data. That is the intended,
+honest result, not a failure.
+
+## Limits
+
+- It rewrites copy; it does not do positioning, pricing or channel strategy.
+- It cannot invent proof. If the brief has no evidence, you get markers, not
+  numbers. Supply the evidence and re-run for the final version.
+- The red-flag audit is a craft guard, not a conversion prediction: no skill
+  can promise a lift without a test.
+
+## Troubleshooting
+
+- **Copy still reads feature-heavy** → ask the model to run the skill's
+  Procedure explicitly and show the audit line; the audit names every hit.
+- **Too many `[EVIDENCE NEEDED]` markers** → that is your brief, not the
+  skill. Feed it the missing numbers and re-run.
+- **Skill not loading** → check the install path
+  (`~/.hermes/skills/productivity/benefits-first/SKILL.md`) and that your
+  ask mentions copy, ads, landing pages, emails or product descriptions.
+- **Suspect a broken install** → run the mechanical self-check:
+  `python3 ~/.hermes/skills/productivity/benefits-first/scripts/verify_benefits_first.py`
