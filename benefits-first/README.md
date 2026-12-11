@@ -35,7 +35,7 @@ When loaded, the skill makes the model:
 
 ## Why
 
-"Features tell, benefits sell" is the oldest rule in copywriting and the
+"Features tell, benefits sell" is a familiar rule in copywriting and the
 most often skipped — by humans and by models. The method behind the skill is
 the standard FAB/FABE chain (Feature–Advantage–Benefit–Evidence) plus
 per-audience benefit-category selection; the skill's contribution is turning
@@ -45,13 +45,15 @@ product bullets) in `references/examples.md`.
 
 ## Install
 
-Copy the folder into your skills directory, e.g.
-`~/.hermes/skills/productivity/benefits-first/`, or install from the repo's
-pinned release archive after inspecting the contents — do not pipe an
-installer from a mutable branch straight into an interpreter. The skill
-loads when a copywriting/persuasion task appears, or on asks like "rewrite
-this product description", "make this ad more persuasive", "improve this
-sales page".
+Inspect the release, then copy the `benefits-first/` folder into the active
+profile's skills directory, e.g.
+`~/.hermes/skills/productivity/benefits-first/`. Do not pipe an installer
+from a mutable branch straight into an interpreter. Loading behaviour
+(when the skill activates, and how to load it explicitly) is documented at
+https://hermes-agent.nousresearch.com/docs — on this install it loads when
+a copywriting/persuasion task appears, or on asks like "rewrite this
+product description", "make this ad more persuasive", "improve this sales
+page".
 
 ## Usage
 
@@ -66,8 +68,9 @@ removed or replaced rather than marked. Ask for an editorial draft if you
 want to see the open questions: it carries `[EVIDENCE NEEDED]` markers
 showing exactly which claims would strengthen with real data. If you have a
 brief with real numbers (trial results, benchmarks, prices), include it:
-evidence in, proof out. No brief? The copy still ships benefit-led — that
-is the intended, honest result, not a failure.
+evidence in, proof out. No brief? Use confirmed draft facts; if none are reliable, ask. The copy
+still ships benefit-led — that is the intended, honest result, not a
+failure.
 
 ## Limits
 

@@ -3,11 +3,45 @@
 All notable changes to benefits-first. Semver; every published change bumps
 the patch number.
 
+## 0.0.3 — 2026-12-11
+
+Sol round-3 recheck of the implemented 0.0.2 (followup on its own session,
+receipt verified): the examples still taught unsupported inference. Changes:
+
+- Facts rule tightened: a pasted draft is NOT confirmation on its own —
+  confirm with the user or treat its numbers as unconfirmed; user
+  confirmation of a draft never substantiates an outcome.
+- Direct-implication boundary: only what follows from the stated feature
+  without assumptions about this product's performance or the buyer's
+  circumstances ("brushless" → "no motor brushes to replace" is direct;
+  "more work per charge" is not).
+- Precedence rule: if a reasonable reader would infer performance,
+  causality, comparison or fit, the PROMISE rule applies before the
+  rhetoric rule — rhetoric wording never rescues a gated promise.
+- Marker resolution: publishable copy from a marked draft resolves each
+  underlying assertion (support, removal, supported replacement) — never
+  removes only the marker; "softening" must change the underlying claim.
+- All three worked examples rebuilt on confirmed-facts-only: RMR ships an
+  ESTIMATE (no "real number", no measurement claim, analyzer/gas-species
+  cut, "clinical-grade" omitted as unconfirmed); AuditFlow drops the
+  event-time and evidence-export inferences (continuous monitoring and
+  REST API alone establish neither), SOC 2 cut as unconfirmed credential
+  wording; drill keeps only direct implications (gearbox cut, charge time
+  handed to the reader, no "more work per charge").
+- Gate reapplied to finished copy before the audit is reported; voice
+  check rewritten (second person only where it fits the brand voice);
+  unsupported maxim ("outsells five specs") dropped; `fab` tag →
+  `feature-benefit`; README "oldest rule" → "a familiar rule"; install
+  section documents inspect-then-copy; provenance wording qualified.
+
 ## 0.0.2 — 2026-12-11
 
-Panel revision: kimi-k3 + deepseek-v4-pro advisory (blind, parallel), 
-gpt-6.2-sol xhigh final decider, all via dev-pair; every seat citation
-verified against the repo tree before adoption. Changes:
+Kimi-k3 and DeepSeek-v4-pro supplied advisory reviews of 0.0.1.
+gpt-6.2-sol xhigh was the final decider, all via dev-pair. The release
+recheck used staged text; citations were verified against the repo tree.
+Qwen4-max remains pending; its first attempt was excluded on route-receipt
+mismatch (a fallback model answered). Do not read these receipts as
+verified independence, parallelism or checkout-wide citation proof. Changes:
 
 - Claim gate rewritten per-assertion: bounds and time claims are gated WITH
   or WITHOUT digits; hedging never demotes a gated promise; mechanism
@@ -16,7 +50,7 @@ verified against the repo tree before adoption. Changes:
 - Output modes made explicit: publishable (default, unmarked, claims
   resolved) vs editorial (markers on explicit request); markers never ship.
 - Why-now doctrine: CTA urgency/scarcity only on a sourced constraint —
-  the 0.0.1 "book this week" invented a deadline.
+  the 0.0.1 "book this week" added unsourced urgency.
 - Name-the-reader step added (the "who" of the 5W question; "where" stays
   out of scope as channel strategy).
 - All three worked examples rebuilt: complete editorial/publishable pairs

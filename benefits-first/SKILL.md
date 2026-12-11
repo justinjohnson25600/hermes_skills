@@ -1,13 +1,13 @@
 ---
 name: benefits-first
-version: 0.0.2
+version: 0.0.3
 platforms: [macos, windows, linux]
 description: "Marketing copy: rewrite features into benefits people buy."
 author: Justin Johnson, Hermes Agent
 license: MIT
 metadata:
   hermes:
-    tags: [copywriting, marketing, fab, persuasion, messaging]
+    tags: [copywriting, marketing, feature-benefit, persuasion, messaging]
     related_skills: [verify-results]
 ---
 
@@ -42,11 +42,13 @@ Every feature sentence gets the So-What chain, and you keep asking "so what?"
 until the answer is about the reader's life, not the product:
 
     Feature   — what it is or has:    "an RMR test"
-    Advantage — what that does:       measures the calories YOU actually
-                                      burn, not a formula's guess
-    Benefit   — what changes for you: targets built on your body's real
-                                      number, so the next plan fits you
-                                      — category: feeling (confidence)
+    Advantage — what that does:       breath analysis estimates the energy
+                                      you burn at rest, not a formula's
+                                      guess
+    Benefit   — what changes for you: use that estimate as the starting
+                                      point when you choose your next
+                                      target — category: feeling
+                                      (confidence)
 
 The chain fails at the advantage. "It measures your metabolism" is still a
 feature with better grammar — so is any "so you can" clause that restates
@@ -85,10 +87,13 @@ benefit must be THIS reader's, not a generic buyer's.
 carry several. Each assertion is one of three kinds, and each kind has its
 own honesty rule —
 
-1. **Facts** (specs, numbers, credentials): must trace to an identified
-   source — the brief, or a draft the user has vouched for. Never invented,
-   never rounded up. Repetition is not substantiation: a draft's own number
-   ships as a sourced fact, but repeating it proves nothing about outcomes.
+1. **Facts** (specs, numbers, credentials): must trace to the brief or an
+   identified, user-confirmed source. A pasted draft is NOT confirmation
+   on its own — confirm with the user, or treat its numbers as
+   unconfirmed. Never invented, never rounded up. Ask for essential
+   missing facts; otherwise mark the question in explicit editorial mode
+   or omit the claim in publishable mode. User confirmation of a draft
+   does not substantiate an outcome: repetition is not substantiation.
 2. **Gated promises**: performance, causality, comparisons, guarantees, and
    bounds — with or without digits. "Cuts close time in half", "runs all
    day", "the whole deck frame on one charge", "before your coffee's cold":
@@ -99,16 +104,25 @@ own honesty rule —
    - explicit editorial draft: a visible answerable marker
      (`[EVIDENCE NEEDED: close-time data?]`) — a handover to a human;
    - publishable copy (the default): resolve the assertion — remove it, or
-     replace it with a statement the evidence does support;
+     replace it with a statement the evidence does support (softening
+     wording alone does not resolve a gated promise: the underlying claim
+     must change). Never remove only the marker: asked for publishable
+     copy from a marked draft, resolve each underlying assertion with
+     support, removal or supported replacement.
    - no reliable product facts at all: ask rather than invent.
    A capability that follows directly from a sourced feature may be stated
-   ("brushless" → "no brush wear"); a measured outcome is not direct.
+   ("brushless" → "no motor brushes to replace") only when it follows from
+   the stated feature without assumptions about this product's performance
+   or the buyer's circumstances; a measured outcome is never direct.
 3. **Qualitative benefit language** ("less fatigue", "fits your review
    process"): craft rhetoric riding a real feature — allowed, as long as it
    invents no specificity, asserts no unconfirmed buyer history, and
    presents no rhetoric as data. Unconfirmed buyer situations get
    conditional framing ("If audit prep means spreadsheet archaeology…"),
-   never an asserted history.
+   never an asserted history. **Precedence:** if a reasonable reader would
+   infer performance, causality, comparison or fit from the sentence, the
+   PROMISE rule applies to that sentence before the rhetoric rule does —
+   rhetoric wording never rescues a gated promise.
 
 Preserve the source's scope and qualifiers: an "estimate" stays an estimate,
 a catalogue count stays a catalogue count. Keep required legal or safety
@@ -118,11 +132,12 @@ copy for qualified review — this gate is a craft standard, not clearance.
 **Output mode.** Default output is publishable form: unmarked copy that
 stands on its own (unmarked is not publication approval — it is the form
 that must survive without a human pass). Markers exist only in explicit
-editorial drafts and never ship: publishing requires resolving or softening
-every marker first.
+editorial drafts and never ship: publishing requires resolving every
+marker first — support, removal, or supported replacement — never just
+deleting the marker text.
 
-No brief? Inventory from the draft alone; rule 1 still applies to whatever
-the draft contains, with its source identified. The marker names a real,
+No brief? Inventory from the draft alone; rule 1 still applies: use
+confirmed draft facts; if none are reliable, ask. The marker names a real,
 answerable question back to the brief — that is the honest terminal state of
 an editorial draft, and it counts as a pass; an invented statistic poisons
 the copy and the skill.
@@ -203,19 +218,20 @@ above.
 4. **Pick** the dominant benefit for the named reader and lead with it —
    headline, subject line, first sentence; for bullet-only copy, the first
    bullet. Check: the strongest claim is first, not buried under setup.
-5. **Apply the claim gate** assertion by assertion: facts traced to an
-   identified source; gated promises evidenced or resolved per mode;
-   rhetoric inventing no specificity. Check: zero invented assertions; no
+5. **Apply the claim gate** assertion by assertion: facts traced to the
+   brief or a confirmed source; gated promises evidenced or resolved per
+   mode; rhetoric inventing no specificity. Check: zero invented assertions; no
    unnumbered bound or time claim its numbered version wouldn't survive;
    every `[EVIDENCE NEEDED: …]` names a real, answerable question; nothing
    gated survives into publishable copy unevidenced.
 6. **Rewrite**: benefits as sentences addressed to the reader, CTA with its
    because (why-now only if sourced), dead features cut with the reason
    recorded. Preserve the brand's voice — the skill moves where sentences
-   land, not who is speaking; second person is a heuristic, not a voice
-   transplant. Check: every remaining feature sits inside a completed
-   chain; second-person voice present.
-7. **Self-audit** against the red-flag list; fix every hit. Check: zero
+   land, not who is speaking. Check: every retained feature sits inside a
+   completed chain or ships as a sourced, decision-critical trust note;
+   cuts recorded; use second person only where it fits the brand voice.
+7. **Self-audit** against the red-flag list; fix every hit. **Reapply the
+   claim gate to the finished copy before reporting the audit.** Check: zero
    hits. **Show the audit in your reply** — one line: named audience (and
    whether assumed), lead benefit, flags tested / hits found, claim-gate
    accounting (facts traced with source, gated promises evidenced or
@@ -241,7 +257,7 @@ run it only if the user wants it.
 - **Repetition is not substantiation**: pasting a draft's claims through
   the skill launders nothing; outcomes still need outcome evidence.
 - **Space pressure causes feature-dumps**: when the copy must shrink, cut
-  features first and benefits last. One stated benefit outsells five specs.
+  features first and benefits last.
 - **Equal-weight benefit stacks sell nothing**: pick one dominant benefit
   per audience and let the others support it — including across a long
   page: later sections support the lead benefit, they don't restart the
