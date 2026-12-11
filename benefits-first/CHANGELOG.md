@@ -3,6 +3,35 @@
 All notable changes to benefits-first. Semver; every published change bumps
 the patch number.
 
+## 0.0.2 — 2026-12-11
+
+Panel revision: kimi-k3 + deepseek-v4-pro advisory (blind, parallel), 
+gpt-6.2-sol xhigh final decider, all via dev-pair; every seat citation
+verified against the repo tree before adoption. Changes:
+
+- Claim gate rewritten per-assertion: bounds and time claims are gated WITH
+  or WITHOUT digits; hedging never demotes a gated promise; mechanism
+  sentences and buyer history need sources; facts need an identified source
+  (repetition is not substantiation).
+- Output modes made explicit: publishable (default, unmarked, claims
+  resolved) vs editorial (markers on explicit request); markers never ship.
+- Why-now doctrine: CTA urgency/scarcity only on a sourced constraint —
+  the 0.0.1 "book this week" invented a deadline.
+- Name-the-reader step added (the "who" of the 5W question; "where" stays
+  out of scope as channel strategy).
+- All three worked examples rebuilt: complete editorial/publishable pairs
+  with kept/cut accounting; asserted buyer history replaced with
+  conditional framing; demo-time promise, coffee-cold comparison, whole-
+  deck/all-day bounds and integration-fit hedge cut; drill bullets now
+  lead with direct feature implications; SOC 2 kept as a CFO trust note.
+- Diagnostic asks fenced (audit first, offer the rewrite); brand-voice
+  preservation clause; regulated-claims flag for qualified review;
+  multi-section dominant-benefit consistency check; certifications
+  doctrine (decision-critical credentials stay as facts).
+- related_skills: quality-guard dropped, dev-pair documented as a
+  user-authorised extra call; README install hardened (no piping an
+  installer from a mutable branch into an interpreter).
+
 ## 0.0.1 — 2026-12-10
 
 Initial release. The skill turns feature-led marketing copy into benefit-led
