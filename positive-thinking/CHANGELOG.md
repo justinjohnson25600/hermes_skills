@@ -21,8 +21,10 @@ a single other model, and known failures are listed below.
 - When an alternative fails, the remaining materially different authorised routes are
   reassessed before stopping.
 - A stated constraint is treated as a fact about the environment, not re-interpreted.
+- Failing to establish a route is not reported as proof that none exists.
 - Route claims are graded as observed, inferred or untested; a label alone does not make a
-  route lawful, safe or reliable.
+  route lawful, safe or reliable. An unchecked route is never described as lawful,
+  compliant, permitted or otherwise authorised, in any summary, reason or option label.
 - Reversible assumptions are limited to incidental implementation details within
   established authority; permission, consent and stated constraints are never assumed.
 - Legal and compliance handling: distinguish the requested end from the regulated act,
@@ -30,7 +32,9 @@ a single other model, and known failures are listed below.
   say what is unknown and name the authoritative check. A request for marketing consent
   may itself count as marketing under some rules.
 - A static suite (`test_positive_thinking.py`) checking selected wording and release
-  invariants.
+  invariants, including the package's own file inventory and digests.
+- Installation integrity: the skill opts into the installer's required-manifest path, so a
+  package is digest-checked and verified on a staged copy before any active copy changes.
 
 ### Design provenance
 
@@ -48,6 +52,8 @@ behaviour-tested; review or installation is not evidence of effectiveness.
   is untested. Ornith 1.5 122B and GPT-6.3 Astra were not behaviour-tested.
 - Shares route-finding and verification principles with `failure-is-not-an-option`, which
   already requires trying materially different permitted routes. The benefit of loading
-  both is unestablished.
+  both is unestablished. One text-only forced-choice run (neither skill, each alone, both)
+  chose the same offered action in every condition; it offered that action explicitly, so it
+  shows no benefit from either skill and cannot separate them.
 - The static suite checks wording and release invariants only. It does not establish model
   behaviour, installation correctness or complete semantic consistency.

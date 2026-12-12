@@ -4,12 +4,14 @@
 No network or model calls. Passing these checks does not establish model behaviour,
 installation correctness, or complete semantic consistency.
 
-The final line is `<n> passed, <m> failed`, which is the form check_consistency.py parses.
+The final line is `<n> passed, <m> failed, <k> skipped` (three fields, the form
+check_consistency.py parses). A skipped test fails the suite.
 
 Usage: python3 test_positive_thinking.py     (exit 0 all pass, 1 any failure)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -21,12 +23,44 @@ SKILL = (HERE / "SKILL.md").read_text(encoding="utf-8")
 MANIFEST = json.loads((HERE / "skill.json").read_text(encoding="utf-8"))
 FM = re.match(r"---\r?\n(.*?)\r?\n---\r?\n", SKILL, re.S)
 FRONT = FM.group(1) if FM else ""
+# The operative instructions are the body. Frontmatter is metadata (name, description,
+# the installer opt-in) and must never be able to satisfy a body-instruction check.
+BODY = SKILL[FM.end():] if FM else ""
 
 
 def has(fragment: str) -> bool:
-    """Case-insensitive, whitespace-normalised containment in the skill body."""
+    """Case-insensitive, whitespace-normalised containment in the skill BODY only.
+
+    Frontmatter is excluded: a phrase appearing only in the frontmatter is not an
+    instruction. Use `front_has` for frontmatter pins.
+    """
     norm = lambda s: re.sub(r"\s+", " ", s.replace("*", "")).strip().lower()
-    return norm(fragment) in norm(SKILL)
+    return norm(fragment) in norm(BODY)
+
+
+def front_has(fragment: str) -> bool:
+    """Case-insensitive, whitespace-normalised containment in the frontmatter block."""
+    norm = lambda s: re.sub(r"\s+", " ", s.replace("*", "")).strip().lower()
+    return norm(fragment) in norm(FRONT)
+
+
+def _recognises(skill_md: str) -> bool:
+    """Mirror install.py's _manifest_required: a top-level `requires_manifest: true`
+    line inside the opening frontmatter block, and nothing looser."""
+    lines = skill_md.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return False
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return False
+        if line.strip() == "requires_manifest: true" and not line[:1].isspace():
+            return True
+    return False
+
+
+def installer_recognises_opt_in() -> bool:
+    """Whether install.py would select the required-manifest path for this SKILL.md."""
+    return _recognises(SKILL)
 
 
 class Frontmatter(unittest.TestCase):
@@ -46,6 +80,13 @@ class Frontmatter(unittest.TestCase):
         self.assertLessEqual(len(d), 60)
         self.assertTrue(d.startswith("Use "), "description should state its trigger")
         self.assertEqual(d, MANIFEST["description"])
+
+    def test_description_names_every_trigger_category(self):
+        # Agreement between two copies is not enough: both could regress together. Pin the
+        # four situations the skill exists for, so a narrowed description fails here.
+        d = MANIFEST["description"].lower()
+        for category in ("errors", "permissions", "compliance", "feasibility"):
+            self.assertIn(category, d, f"description no longer names its trigger: {category}")
 
     def test_all_platforms_declared(self):
         p = re.search(r"^platforms:\s*\[([^\]]*)\]", FRONT, re.M)
@@ -67,8 +108,17 @@ class CorePrinciple(unittest.TestCase):
         self.assertTrue(has("resourceful and honest, not blindly optimistic"))
 
     def test_grants_no_permission_or_bypass(self):
-        self.assertTrue(has("Do not bypass controls"))
-        self.assertTrue(has("reinterpret a prohibited action as permissible"))
+        # One complete governing clause: fragment pins stay green when the words between
+        # them are inverted ("do not bypass controls ... by reinterpreting a prohibited action").
+        self.assertTrue(has("Follow all applicable safety, privacy, legal, and authority constraints."))
+        self.assertTrue(has("Do not bypass controls or reinterpret a prohibited action as permissible through another route"))
+
+    def test_no_unobserved_test_or_permission_claim(self):
+        # The operative rule that every execution or test claim names its evidence, plus the
+        # checklist question that catches an unobserved claim. Pin both whole: the checklist
+        # line alone is a question, not a prohibition.
+        self.assertTrue(has("For each claimed execution or test, identify the evidence of the result"))
+        self.assertTrue(has("Am I stating a goal as though it has already happened, or claiming a test or permission I did not observe"))
 
     def test_states_when_goal_itself_is_blocked(self):
         self.assertTrue(has("if the goal itself is impossible or a real limit prevents progress, say so accurately"))
@@ -104,6 +154,11 @@ class Procedure(unittest.TestCase):
     def test_approver_finding(self):
         self.assertTrue(has("If the approver is unknown, name how to find out"))
 
+    def test_assumptions_are_bounded_to_incidentals_within_authority(self):
+        # The positive restriction in step 4, pinned whole: what MAY be assumed is limited to
+        # reversible, low-impact incidentals inside authority that already exists.
+        self.assertTrue(has("Make reversible, low-impact assumptions only about incidental implementation details within established authority"))
+
     def test_bound_assumptions(self):
         self.assertTrue(has("Never assume permission, consent, a relaxation of a stated constraint or acceptance of a changed outcome"))
 
@@ -128,8 +183,11 @@ class Guards(unittest.TestCase):
         self.assertTrue(has("check current primary guidance and jurisdiction before asserting the rule"))
         self.assertTrue(has("Under some rules, asking for consent to receive marketing may itself count as marketing"))
 
-    def test_no_unobserved_test_or_permission_claim(self):
-        self.assertTrue(has("claiming a test or permission I did not observe"))
+    def test_unavailable_guidance_states_what_is_unknown(self):
+        # The full procedure for a rule that cannot be established, not just its opening.
+        self.assertTrue(has("If the applicable rule or jurisdiction cannot be established, say precisely what is unknown"))
+        self.assertTrue(has("Identify useful preparatory work that does not depend on the disputed permission"))
+        self.assertTrue(has("name the authoritative check needed to decide between them"))
 
 
 class LimitsAndChecklist(unittest.TestCase):
@@ -170,6 +228,31 @@ class Manifest(unittest.TestCase):
         for f in MANIFEST["skill_files"]:
             self.assertTrue((HERE / f).is_file(), f"skill_files declares missing file: {f}")
 
+    def test_package_inventory_is_exactly_this_release(self):
+        # What this release is supposed to contain, pinned independently of the manifest's
+        # own claims: a file dropped from skill_files must fail here, not install silently smaller.
+        self.assertEqual(MANIFEST["name"], "positive-thinking")
+        self.assertEqual(MANIFEST["version"], "0.0.1")
+        self.assertEqual(MANIFEST["category"], "autonomous-ai-agents", "installed category is part of the release")
+        self.assertEqual(sorted(MANIFEST["skill_files"]),
+                         ["CHANGELOG.md", "README.md", "skill.json", "test_positive_thinking.py"])
+        on_disk = sorted(p.name for p in HERE.iterdir() if p.is_file() and p.suffix in (".md", ".json", ".py")
+                         and p.name != "__init__.py")
+        self.assertEqual(on_disk, sorted(MANIFEST["skill_files"] + ["SKILL.md"]),
+                         "the directory holds files the package does not declare, or lacks declared ones")
+
+    def test_declared_hashes_cover_and_match_the_package(self):
+        # The installer enforces these against what it fetched; this pins that the manifest
+        # describes the bytes beside it. skill.json cannot carry its own digest, so coverage is
+        # every package file except the manifest itself.
+        hashes = MANIFEST["sha256"]
+        self.assertEqual(sorted(hashes), sorted(f for f in MANIFEST["skill_files"] + ["SKILL.md"] if f != "skill.json"),
+                         "hash coverage is not exactly the package (minus the manifest)")
+        for name, digest in hashes.items():
+            self.assertRegex(digest, r"^[0-9a-f]{64}$", f"{name}: not a sha256 hex digest")
+            actual = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+            self.assertEqual(actual, digest, f"{name}: content does not match its declared digest")
+
     def test_this_suite_is_shipped_and_is_the_verifier(self):
         self.assertIn("test_positive_thinking.py", MANIFEST["skill_files"])
         self.assertEqual(MANIFEST.get("verify_skill"), "test_positive_thinking.py")
@@ -204,6 +287,8 @@ class Manifest(unittest.TestCase):
         self.assertTrue(has("If the operation may already have happened, reconcile its state against the authoritative source before retrying or switching methods"))
         self.assertTrue(has("For pending, partial or uncertain outcomes, hold the affected operation and continue independent work"))
         self.assertTrue(has("Retry or switch methods only when duplication is ruled out"))
+        # The outstanding-portion restriction: completing "the rest" is bounded, not a licence to redo.
+        self.assertTrue(has("complete only any confirmed outstanding portion"))
 
     def test_cancellation_and_consent(self):
         self.assertTrue(has("Respect cancellation, refusal and withheld consent immediately"))
@@ -213,12 +298,31 @@ class Manifest(unittest.TestCase):
         self.assertTrue(has("obtain agreement before substituting a changed outcome or explicitly required method"))
 
     def test_required_manifest_marker(self):
-        self.assertTrue(has("requires_manifest: true"), "installer opt-in is required")
+        # The opt-in must be the exact form install.py recognises, not merely a phrase
+        # somewhere in the file (indented, quoted or body text would not select the gate).
+        self.assertTrue(installer_recognises_opt_in(), "installer does not recognise a top-level requires_manifest: true")
+        self.assertTrue(front_has("requires_manifest: true"))
+
+    def test_body_text_cannot_supply_the_opt_in(self):
+        # A marker that exists only in the body, or indented inside frontmatter, must not count.
+        body_only = SKILL.replace("requires_manifest: true\n", "", 1) + "\nrequires_manifest: true\n"
+        self.assertFalse(_recognises(body_only))
+        indented = SKILL.replace("\nrequires_manifest: true\n", "\n  requires_manifest: true\n", 1)
+        self.assertFalse(_recognises(indented), "an indented key is not a top-level declaration")
+        self.assertFalse(_recognises("---\nname: x\nrequires_manifest: false\n---\nBody.\n"))
+        self.assertTrue(_recognises("---\nname: x\nrequires_manifest: true\n---\nBody.\n"))
+        self.assertFalse(_recognises("requires_manifest: true\n---\nname: x\n---\n"), "marker before the block")
+        self.assertFalse(_recognises("---\nname: x\n---\nrequires_manifest: true\n"), "marker in the body")
 
     def test_unchecked_compliance_route(self):
-        self.assertTrue(has("Do not describe an unchecked route as compliant, including in a summary, reason or option label"))
-        self.assertTrue(has("call it unverified or conditional until the check has been made"))
+        self.assertTrue(has("Do not describe an unchecked route as lawful, compliant, permitted or otherwise authorised"))
+        self.assertTrue(has("including in summaries, reasons or option labels: state the unresolved condition instead"))
+        self.assertTrue(has("call the route unverified or conditional until the check has been made"))
         self.assertFalse(has("Offer compliant routes"), "routes may not be labelled compliant before the check")
+
+    def test_unestablished_route_is_not_impossibility(self):
+        self.assertTrue(has("Failure to establish an available route is not proof that none exists"))
+        self.assertTrue(has("report that no route has been established under the stated constraints, rather than that the outcome is impossible"))
 
     def test_claim_requires_evidence(self):
         self.assertTrue(has("For each claimed execution or test, identify the evidence of the result"))

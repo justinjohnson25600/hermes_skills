@@ -140,12 +140,30 @@ python3 install.py dev-pair --dry-run  # show every action, change nothing
 python3 install.py dev-pair            # install
 ```
 
-The installer finds this machine's Hermes home (`HERMES_HOME`,
-`%LOCALAPPDATA%\hermes`, `~/.hermes`, or a dotted dir that looks like one),
-installs `SKILL.md` into the right category, and — for skills that ship code —
-installs the code, writes a platform-correct CLI shim, seeds any config from
-this machine's own providers, and runs the skill's test suite as an install
-gate. Re-running upgrades in place.
+The installer finds this machine's Hermes home (an explicit `HERMES_HOME`, which must be an
+existing directory; otherwise `%LOCALAPPDATA%\hermes` on Windows or `~/.hermes`), installs
+`SKILL.md` into the right category, and — for skills that ship code — installs the code,
+writes a platform-correct CLI shim, seeds any config from this machine's own providers, and
+runs the skill's test suite as an install gate. Re-running upgrades in place, with one
+exception: a skill whose frontmatter declares `requires_manifest: true` refuses to overwrite
+an existing installation that differs from the package in any file, and leaves it untouched
+for you to review.
+
+**Required-manifest skills.** Such a skill is installed complete or not at all: every file
+declared in `skill.json` is fetched, checked against the manifest's `sha256` digests, and
+verified on a staged copy before the directory becomes visible. A missing file, a digest
+mismatch, a failing verifier or `--no-verify` leaves no active copy behind. An existing
+directory that already holds exactly the declared files and bytes is left as it is.
+`python3 test_required_manifest_install.py` covers this path with fake homes; the older
+manifestless behaviour is unchanged and is still covered by `python3 test_install.py`.
+
+Fleet delivery (`deploy.py`) lives in `hermes-fleet-tools`, not this repository. It runs
+this `install.py` on each agent, so the required-manifest checks above apply on every box.
+Two things it does outside the installer: it removes stale copies the estate installer
+itself left, and it copies the canonical install into each named profile's `skills`
+directory. Those copies are made without the staged digest and verifier check, and a
+required-manifest skill is refused while a conflicting copy exists, so it is delivered only
+after the stale copy is gone. Check the per-agent receipt, not just the exit code.
 
 The CLI shim (`~/.local/bin/<command>`, Windows `%LOCALAPPDATA%\hermes\bin\<command>.cmd`)
 is shared by every Hermes home on the account, so it belongs to the default home.
@@ -158,7 +176,9 @@ shim itself falls back to the default home's copy if its target is later deleted
 > `install.py` is short and stdlib-only on purpose — read it first if that matters.
 
 **Manual install** works too: copy the skill folder into
-`<hermes-home>/skills/<category>/<skill-name>/`.
+`<hermes-home>/skills/<category>/<skill-name>/`. A manual copy is not verified: nothing
+checks that it is complete, current or unmodified, and a required-manifest skill copied by
+hand has had no digest or verifier check. Prefer `install.py` for those.
 
 ### Skill anatomy
 

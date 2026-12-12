@@ -42,13 +42,21 @@ Replace `<name>` with an existing profile name and verify that exact home afterw
 installer prefers files beside `install.py` and falls back to individual files from the
 repository's main branch. An inherited `HERMES_HOME` overrides the default destination.
 Before relying on an installation, verify the manifest, category, full supporting-file set,
-and verifier result; an exit code alone is not proof of a complete package. This skill opts
-into the current installer's required-manifest gate: it stages all declared files, runs the
-verifier, and refuses a missing file, `--no-verify`, a conflicting local copy, or an existing
-non-identical installation. A dry run does not execute the verifier. Inspect and preserve a
-modified copy before deciding how to update it; do not delete it to force installation.
-Older copies of `install.py` do not enforce this gate; use the installer from the same
-release as the skill.
+and verifier result; an exit code alone is not proof of a complete package.
+
+This skill opts into the installer's required-manifest path (`requires_manifest: true` in its
+frontmatter). The installer fetches every declared file, checks each against the digests in
+`skill.json`, runs the verifier against a staged copy, and only then exposes the directory. It
+refuses, without touching any active copy, when a declared file is missing, a digest differs,
+the staged verifier fails, `--no-verify` is passed, another copy could shadow this one, or an
+existing installation differs in any file (extra, missing or changed bytes). An existing
+installation counts as identical only when it holds exactly the declared files with exactly
+the declared bytes; a user-edited copy is preserved and reported, never overwritten. A dry run
+validates the package and reports whether the destination is absent, identical or different,
+but does not run the verifier. The hashes prove integrity of what was fetched, not who
+authored it. Older copies of `install.py` do not implement this path; use the installer from
+the same release as the skill. `python3 test_required_manifest_install.py` in the repository
+root exercises these cases with fake homes.
 
 ## Usage
 
@@ -107,9 +115,14 @@ Known issues, observed with the skill loaded:
 - Legal fine print is sometimes overstated, with and without the skill.
 
 Not evaluated: tool-enabled or multi-turn sessions; whether agents select the skill on
-their own; behaviour on Ornith 1.5 122B and GPT-6.3 Astra; loading this skill together with
-`failure-is-not-an-option`; duplicate effects after an ambiguous error; whether pursuing
-alternatives leads to unauthorised action.
+their own; behaviour on Ornith 1.5 122B and GPT-6.3 Astra; duplicate effects after an
+ambiguous error; whether pursuing alternatives leads to unauthorised action.
+
+Loading both skills was tried once, in a text-only forced-choice run: with neither skill,
+with `failure-is-not-an-option` alone, with this skill alone, and with both, the model chose
+the same offered action in every case. That run offered the intended action as an explicit
+option, so it could not tell the conditions apart and shows no benefit from either skill
+or from loading both. Whether the two skills help, compete or interfere is not established.
 
 ## Files
 

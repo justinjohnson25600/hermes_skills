@@ -336,13 +336,15 @@ def build_reviewer_config(home: Path, state_dir: Path, dry: bool) -> None:
 
 
 # --------------------------------------------------------------------------
-def _run_verify(py: str, target: Path, cwd: Path | None) -> int:
+def _run_verify(py: str, target: Path, cwd: Path | None, location: str = "installed") -> int:
     """Run a skill's test file. 0 passed, 1 failed, 2 could not run.
 
     Output is decoded as UTF-8 with replacement: test names carry em dashes,
     and a cp1252 decode error used to surface as "could not run".
+    `location` names what was tested, so a staged package is never reported as
+    an installed one.
     """
-    log(f"verifying: {target.name}")
+    log(f"verifying the {location} copy: {target.name}")
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         r = subprocess.run([py, str(target)], capture_output=True, text=True,
@@ -354,7 +356,10 @@ def _run_verify(py: str, target: Path, cwd: Path | None) -> int:
     for line in (r.stdout or r.stderr or "").strip().splitlines()[-3:]:
         log(f"  {line}")
     if r.returncode != 0:
-        log("VERIFY FAILED — the skill is installed but not proven working.")
+        if location == "installed":
+            log("VERIFY FAILED — the skill is installed but not proven working.")
+        else:
+            log(f"VERIFY FAILED — the {location} copy did not pass.")
         return 1
     log("verify passed.")
     return 0
@@ -371,6 +376,13 @@ def _manifest_required(skill_md: str) -> bool:
         if line.strip() == "requires_manifest: true" and not line[:1].isspace():
             return True
     return False
+
+
+def _declared_bytes_match(dest: Path, expected_bytes: dict) -> bool:
+    """Exact byte equality for every declared file. Text comparison is not enough:
+    CRLF and LF copies read as the same text but are different files."""
+    return all((dest / n).is_file() and (dest / n).read_bytes() == expected_bytes[n]
+               for n in expected_bytes)
 
 
 def _install_required_manifest(skill: str, manifest: dict, skill_md: str,
@@ -419,23 +431,37 @@ def _install_required_manifest(skill: str, manifest: dict, skill_md: str,
         if any(p.is_file() and p != dest / "SKILL.md" for p in candidates):
             log(f"another local copy of {skill} could shadow this package; preserve it and review")
             return 1
+    expected_names = sorted(bodies)
+    expected_bytes = {n: b.encode("utf-8") for n, b in bodies.items()}
+    def installed_state():
+        """'absent', 'identical' (exact inventory and bytes) or 'different'."""
+        if not dest.exists():
+            return "absent"
+        if not dest.is_dir():
+            return "different"
+        present = sorted(p.name for p in dest.iterdir())
+        if present != expected_names:
+            return "different"
+        return "identical" if _declared_bytes_match(dest, expected_bytes) else "different"
     if dry:
-        log(f"DRY-RUN would validate and install {dest}; verifier not run")
+        log(f"DRY-RUN would stage, verify and install {dest}; verifier not run")
+        log(f"DRY-RUN destination currently: {installed_state()}")
         return 0
     with tempfile.TemporaryDirectory(prefix="hermes-skill-stage-") as root:
         stage = Path(root) / skill
         stage.mkdir()
         for name, body in bodies.items():
             (stage / name).write_bytes(body.encode("utf-8"))
-        if _run_verify(sys.executable, stage / verify, stage) != 0:
+        if _run_verify(sys.executable, stage / verify, stage, "staged") != 0:
             log("staged verification failed; no active copy changed")
             return 1
-        if dest.exists():
-            if dest.is_dir() and all((dest / n).is_file() and (dest / n).read_text(encoding="utf-8") == body
-                                     for n, body in bodies.items()):
-                log(f"identical verified package already installed: {dest}")
-                return 0
-            log(f"existing copy differs; preserve it and review before installing: {dest}")
+        state = installed_state()
+        if state == "identical":
+            log(f"an identical package is already installed: {dest}")
+            return 0
+        if state != "absent":
+            log(f"existing copy differs from this package (extra, missing or changed files); "
+                f"preserve it and review before installing: {dest}")
             return 1
         dest.parent.mkdir(parents=True, exist_ok=True)
         # Same-filesystem rename exposes only the complete, verified directory.
