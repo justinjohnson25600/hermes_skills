@@ -3,6 +3,17 @@
 All notable changes to benefits-first. Semver; every published change bumps
 the patch number.
 
+## 0.0.4 — 2026-12-11
+
+Fold of jj-amd's honed 0.0.1 copy (owner-approved contribute): facts the
+user states in conversation are usable with attribution — attribute to the
+statement, request the written source, never present as brief-traced,
+never silently drop a user-given fact. Woven into the facts rule, the
+step-5 gate line, and both accounting lines. Unchanged: promises still
+need outcome evidence (the honing predates and does not relax the 0.0.3
+precedence/confirmation rules). One version bump covers the fold + the
+0.0.3 fleet-repair release; no other content changes.
+
 ## 0.0.3 — 2026-12-11
 
 Sol round-3 recheck of the implemented 0.0.2 (followup on its own session,

@@ -1,6 +1,6 @@
 ---
 name: benefits-first
-version: 0.0.3
+version: 0.0.4
 platforms: [macos, windows, linux]
 description: "Marketing copy: rewrite features into benefits people buy."
 author: Justin Johnson, Hermes Agent
@@ -90,10 +90,15 @@ own honesty rule —
 1. **Facts** (specs, numbers, credentials): must trace to the brief or an
    identified, user-confirmed source. A pasted draft is NOT confirmation
    on its own — confirm with the user, or treat its numbers as
-   unconfirmed. Never invented, never rounded up. Ask for essential
-   missing facts; otherwise mark the question in explicit editorial mode
-   or omit the claim in publishable mode. User confirmation of a draft
-   does not substantiate an outcome: repetition is not substantiation.
+   unconfirmed. A fact the user states in conversation (a memory, a
+   report, the site's own copy) with no document behind it is still
+   usable: attribute it to that statement and ask for the written source
+   so it can be traced — never present a conversation-sourced fact as
+   brief-traced, and never silently drop a fact the user gave. Never
+   invented, never rounded up. Ask for essential missing facts; otherwise
+   mark the question in explicit editorial mode or omit the claim in
+   publishable mode. User confirmation of a draft does not substantiate
+   an outcome: repetition is not substantiation.
 2. **Gated promises**: performance, causality, comparisons, guarantees, and
    bounds — with or without digits. "Cuts close time in half", "runs all
    day", "the whole deck frame on one charge", "before your coffee's cold":
@@ -219,7 +224,8 @@ above.
    headline, subject line, first sentence; for bullet-only copy, the first
    bullet. Check: the strongest claim is first, not buried under setup.
 5. **Apply the claim gate** assertion by assertion: facts traced to the
-   brief or a confirmed source; gated promises evidenced or resolved per
+   brief, a confirmed source, or attributed to a user-stated source
+   (written source requested); gated promises evidenced or resolved per
    mode; rhetoric inventing no specificity. Check: zero invented assertions; no
    unnumbered bound or time claim its numbered version wouldn't survive;
    every `[EVIDENCE NEEDED: …]` names a real, answerable question; nothing
@@ -234,7 +240,9 @@ above.
    claim gate to the finished copy before reporting the audit.** Check: zero
    hits. **Show the audit in your reply** — one line: named audience (and
    whether assumed), lead benefit, flags tested / hits found, claim-gate
-   accounting (facts traced with source, gated promises evidenced or
+   accounting (facts traced with source — brief, confirmed source, or
+   attributed user statement with written source requested — gated
+   promises evidenced or
    resolved per mode, rhetoric carried, consequential-claim dispositions),
    output mode (editorial draft or publishable copy), and dominant-benefit
    consistency across sections if the piece is long. Claimed success is not
@@ -267,7 +275,9 @@ run it only if the user wants it.
 
 - Re-run the red-flag list on the final copy: zero hits, every feature in a
   completed chain, CTA carries its because.
-- Claim-gate accounting: every fact traced to an identified source, every
+- Claim-gate accounting: every fact traced to the brief, a confirmed
+  source, or attributed to a user-stated source (written source
+  requested), every
   gated promise evidenced — or resolved per output mode (marker in explicit
   editorial drafts; removed or replaced in publishable copy), no
   specificity invented anywhere.
