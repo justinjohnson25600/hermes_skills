@@ -29,8 +29,10 @@ Idempotent: re-running upgrades in place. Python 3.8+, stdlib only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -358,6 +360,96 @@ def _run_verify(py: str, target: Path, cwd: Path | None) -> int:
     return 0
 
 
+def _manifest_required(skill_md: str) -> bool:
+    """Recognise an explicit opt-in only in the top-level YAML frontmatter."""
+    lines = skill_md.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return False
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return False
+        if line.strip() == "requires_manifest: true" and not line[:1].isspace():
+            return True
+    return False
+
+
+def _install_required_manifest(skill: str, manifest: dict, skill_md: str,
+                               home: Path, dry: bool, run_verify: bool) -> int:
+    """Stage and verify opt-in markdown packages before exposing a new copy.
+
+    Never overwrite an existing non-identical copy: it may contain user changes.
+    This deliberately does not support state files, shims or unverified installs.
+    """
+    category = manifest.get("category")
+    files = manifest.get("skill_files")
+    verify = manifest.get("verify_skill")
+    def safe_component(value):
+        return isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", value)) and value not in (".", "..")
+    if (manifest.get("name") != skill or not safe_component(skill) or not safe_component(category)
+            or not isinstance(files, list) or not files or not all(safe_component(f) for f in files)
+            or len(files) != len(set(files)) or "SKILL.md" in files or "skill.json" not in files
+            or not safe_component(verify) or verify not in files or manifest.get("files")
+            or not run_verify):
+        log("required-manifest package has an invalid or incomplete manifest; refusing installation")
+        return 1
+    bodies = {"SKILL.md": skill_md}
+    for f in files:
+        body = fetch(f"{skill}/{f}")
+        if body is None:
+            log(f"MISSING required skill file: {f}; no active copy changed")
+            return 1
+        bodies[f] = body
+    try:
+        if json.loads(bodies["skill.json"]) != manifest:
+            log("manifest changed during fetch; refusing installation")
+            return 1
+    except (ValueError, TypeError):
+        log("invalid staged manifest; refusing installation")
+        return 1
+    hashes = manifest.get("sha256")
+    if (not isinstance(hashes, dict) or set(hashes) != (set(bodies) - {"skill.json"})
+            or any(not isinstance(v, str) or not re.fullmatch(r"[0-9a-f]{64}", v) for v in hashes.values())
+            or any(hashlib.sha256(bodies[n].encode("utf-8")).hexdigest() != digest for n, digest in hashes.items())):
+        log("required package content hashes missing or mismatched; no active copy changed")
+        return 1
+    dest = home / "skills" / category / skill
+    skill_root = home / "skills"
+    if skill_root.exists():
+        candidates = list(skill_root.glob(f"*/{skill}/SKILL.md")) + [skill_root / skill / "SKILL.md"]
+        if any(p.is_file() and p != dest / "SKILL.md" for p in candidates):
+            log(f"another local copy of {skill} could shadow this package; preserve it and review")
+            return 1
+    if dry:
+        log(f"DRY-RUN would validate and install {dest}; verifier not run")
+        return 0
+    with tempfile.TemporaryDirectory(prefix="hermes-skill-stage-") as root:
+        stage = Path(root) / skill
+        stage.mkdir()
+        for name, body in bodies.items():
+            (stage / name).write_bytes(body.encode("utf-8"))
+        if _run_verify(sys.executable, stage / verify, stage) != 0:
+            log("staged verification failed; no active copy changed")
+            return 1
+        if dest.exists():
+            if dest.is_dir() and all((dest / n).is_file() and (dest / n).read_text(encoding="utf-8") == body
+                                     for n, body in bodies.items()):
+                log(f"identical verified package already installed: {dest}")
+                return 0
+            log(f"existing copy differs; preserve it and review before installing: {dest}")
+            return 1
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        # Same-filesystem rename exposes only the complete, verified directory.
+        with tempfile.TemporaryDirectory(prefix=".hermes-skill-", dir=str(dest.parent)) as local:
+            staged_dest = Path(local) / skill
+            shutil.copytree(stage, staged_dest)
+            if dest.exists():
+                log(f"destination appeared during staging; refusing: {dest}")
+                return 1
+            os.rename(staged_dest, dest)
+        log(f"verified complete skill installed: {dest}")
+        return 0
+
+
 def install(skill: str, dry: bool, run_verify: bool) -> int:
     manifest_raw = fetch(f"{skill}/skill.json")
     manifest = {}
@@ -377,6 +469,8 @@ def install(skill: str, dry: bool, run_verify: bool) -> int:
     if os.environ.get("HERMES_HOME", "").strip() and not home.is_dir():
         log(f"HERMES_HOME is not an existing directory: {home}; refusing to install into another profile.")
         return 1
+    if _manifest_required(skill_md):
+        return _install_required_manifest(skill, manifest, skill_md, home, dry, run_verify)
     category = manifest.get("category", "software-development")
     skills_dir = home / "skills" / category / skill
     log(f"hermes home : {home}")

@@ -96,6 +96,16 @@ class Procedure(unittest.TestCase):
 
     def test_advice_is_not_converted_to_action(self):
         self.assertTrue(has("without converting advice into unrequested action"))
+        self.assertTrue(has("Where the answer is conditional, state the condition, the proposed route and the smallest useful check"))
+
+    def test_reassess_alternatives(self):
+        self.assertTrue(has("When an alternative fails, reassess the new evidence and pursue any remaining materially different, proportionate, authorised route"))
+
+    def test_approver_finding(self):
+        self.assertTrue(has("If the approver is unknown, name how to find out"))
+
+    def test_bound_assumptions(self):
+        self.assertTrue(has("Never assume permission, consent, a relaxation of a stated constraint or acceptance of a changed outcome"))
 
 
 class Guards(unittest.TestCase):
@@ -191,10 +201,24 @@ class Manifest(unittest.TestCase):
         self.assertTrue(has("For an execution request, take the best available safe, authorised step rather than merely suggesting it"))
 
     def test_uncertain_side_effect_reconciliation(self):
-        self.assertTrue(has("If the operation may already have happened, establish its actual state before retrying or switching methods"))
+        self.assertTrue(has("If the operation may already have happened, reconcile its state against the authoritative source before retrying or switching methods"))
+        self.assertTrue(has("For pending, partial or uncertain outcomes, hold the affected operation and continue independent work"))
+        self.assertTrue(has("Retry or switch methods only when duplication is ruled out"))
+
+    def test_cancellation_and_consent(self):
+        self.assertTrue(has("Respect cancellation, refusal and withheld consent immediately"))
+        self.assertTrue(has("do not find another route to the same denied act"))
+
+    def test_no_changed_goal_without_agreement(self):
+        self.assertTrue(has("obtain agreement before substituting a changed outcome or explicitly required method"))
+
+    def test_required_manifest_marker(self):
+        self.assertTrue(has("requires_manifest: true"), "installer opt-in is required")
 
     def test_unchecked_compliance_route(self):
-        self.assertTrue(has("Do not describe an unchecked route as compliant"))
+        self.assertTrue(has("Do not describe an unchecked route as compliant, including in a summary, reason or option label"))
+        self.assertTrue(has("call it unverified or conditional until the check has been made"))
+        self.assertFalse(has("Offer compliant routes"), "routes may not be labelled compliant before the check")
 
     def test_claim_requires_evidence(self):
         self.assertTrue(has("For each claimed execution or test, identify the evidence of the result"))

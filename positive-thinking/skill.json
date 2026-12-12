@@ -15,5 +15,11 @@
     "skill.json",
     "test_positive_thinking.py"
   ],
-  "verify_skill": "test_positive_thinking.py"
+  "verify_skill": "test_positive_thinking.py",
+  "sha256": {
+    "SKILL.md": "852e1b5e46ea80da65b2e41ef98370c69aaff415ed1cc53cbf3098cd33efe745",
+    "README.md": "004c77a0152529b21f869d1c8cc653402760ceb9d9d1978210e089efa2e344b8",
+    "CHANGELOG.md": "236b31909c2350e2dea05fbf541a761eaccb0a4cb1e1bf374c8e7ff7c38e8635",
+    "test_positive_thinking.py": "e7ac76eb8345c342e466fd1bcb14df5dabdc683383eda5214204c6bd65c79bef"
+  }
 }

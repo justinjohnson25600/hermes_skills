@@ -32,12 +32,23 @@ here, and not this skill.
 ## Install
 
 ```bash
-python3 install.py positive-thinking            # into the default Hermes home
+# POSIX shell; unset HERMES_HOME first to target the default home.
+env -u HERMES_HOME python3 install.py positive-thinking
+# Or target an existing named profile explicitly:
 HERMES_HOME="$HOME/.hermes/profiles/<name>" python3 install.py positive-thinking
 ```
 
-The installer fetches from the repository's configured release source. For a named profile,
-replace `<name>` with an existing profile name and verify that exact home afterwards.
+Replace `<name>` with an existing profile name and verify that exact home afterwards. The
+installer prefers files beside `install.py` and falls back to individual files from the
+repository's main branch. An inherited `HERMES_HOME` overrides the default destination.
+Before relying on an installation, verify the manifest, category, full supporting-file set,
+and verifier result; an exit code alone is not proof of a complete package. This skill opts
+into the current installer's required-manifest gate: it stages all declared files, runs the
+verifier, and refuses a missing file, `--no-verify`, a conflicting local copy, or an existing
+non-identical installation. A dry run does not execute the verifier. Inspect and preserve a
+modified copy before deciding how to update it; do not delete it to force installation.
+Older copies of `install.py` do not enforce this gate; use the installer from the same
+release as the skill.
 
 ## Usage
 
