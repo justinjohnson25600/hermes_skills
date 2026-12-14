@@ -3,7 +3,7 @@
 A skill for agents that stop at an error, quietly shrink the task, or hand back a list of
 reasons something cannot be done instead of finding an authorised route to the user's goal.
 
-Current: **0.0.1**
+Current: **0.0.2**
 
 ## What it is
 
@@ -46,7 +46,9 @@ and verifier result; an exit code alone is not proof of a complete package.
 
 This skill opts into the installer's required-manifest path (`requires_manifest: true` in its
 frontmatter). The installer fetches every declared file, checks each against the digests in
-`skill.json`, runs the verifier against a staged copy, and only then exposes the directory. It
+`skill.json`, runs the verifier against a staged copy, and only then exposes the directory. `skill.json`
+itself carries no digest of itself: it is parsed as JSON and required to equal the copy the installer
+fetched, which proves integrity of the transfer, not authorship. The installer
 refuses, without touching any active copy, when a declared file is missing, a digest differs,
 the staged verifier fails, `--no-verify` is passed, another copy could shadow this one, or an
 existing installation differs in any file (extra, missing or changed bytes). An existing
@@ -95,7 +97,7 @@ These are possible causes to check, not established diagnoses.
 | Still hands back a bare blocker | Goal not separated from method | Restate the outcome and the acceptance criteria; ask for the next authorised step |
 | Proposes something that needs a permission it does not have | Route treated as observed | Ask which routes are observed, inferred or untested, and what check would confirm each |
 | Over-confident on a legal or compliance rule | Rule recalled, not checked | Ask it to cite current guidance for your jurisdiction and label the uncertainty |
-| Treats your constraint as negotiable | Skill absent, outdated, or not followed by the model | Confirm `positive-thinking` 0.0.1 is installed and loaded; restate the constraint explicitly |
+| Treats your constraint as negotiable | Skill absent, outdated, or not followed by the model | Confirm `positive-thinking` 0.0.2 is installed and loaded; restate the constraint explicitly |
 
 ## Status and evidence
 
@@ -106,6 +108,11 @@ Exploratory text-only evaluations of earlier drafts produced mixed results. An a
 reviewer flagged false claims of testing and overstated legal detail in some responses.
 These observations do not establish the effect of this release: the final text has changed,
 the samples were small, and no tool-using or multi-turn evaluation has been completed.
+
+0.0.2 followed a three-advisor wording review (GPT-6.3 Astra, Qwen4-Max, DeepSeek-Flash; all
+PROCEED WITH CHANGES, no blockers). The owner adopted the changes. A wording review does not
+predict behaviour: whether each addition helps, is inert, or merely lengthens the text that a
+model may skim has not been tested. The review itself is not evidence of effectiveness.
 
 Known issues, observed with the skill loaded:
 

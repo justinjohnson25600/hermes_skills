@@ -232,7 +232,7 @@ class Manifest(unittest.TestCase):
         # What this release is supposed to contain, pinned independently of the manifest's
         # own claims: a file dropped from skill_files must fail here, not install silently smaller.
         self.assertEqual(MANIFEST["name"], "positive-thinking")
-        self.assertEqual(MANIFEST["version"], "0.0.1")
+        self.assertEqual(MANIFEST["version"], "0.0.2")
         self.assertEqual(MANIFEST["category"], "autonomous-ai-agents", "installed category is part of the release")
         self.assertEqual(sorted(MANIFEST["skill_files"]),
                          ["CHANGELOG.md", "README.md", "skill.json", "test_positive_thinking.py"])
@@ -326,6 +326,60 @@ class Manifest(unittest.TestCase):
 
     def test_claim_requires_evidence(self):
         self.assertTrue(has("For each claimed execution or test, identify the evidence of the result"))
+
+    # ---- 0.0.2: panel-adopted guards (review-round5-panel/TRIAGE.md) ----
+
+    def test_authorised_is_defined_by_a_nameable_source(self):
+        # D1/Q1: "authorised" was undefined, so the model graded its own permission.
+        self.assertTrue(has("A route is authorised only by the user's current request, a standing grant, or the owner of the control"))
+        self.assertTrue(has("If you cannot name who or what authorises a route, treat it as unauthorised"))
+        self.assertTrue(has("do not treat silence, omission or your own judgement as a grant"))
+
+    def test_side_effects_beyond_the_original_method_need_agreement(self):
+        # Q1/A3: a same-outcome route with materially larger side effects needed no agreement.
+        self.assertTrue(has("If a route's side effects materially exceed those of the requested method"))
+        self.assertTrue(has("obtain agreement before taking it"))
+
+    def test_stopping_requires_a_routes_considered_record(self):
+        # Q2/D2/A2: "stop when none is identifiable" was satisfied by one lazy attempt.
+        self.assertTrue(has("Before stopping, state each materially different route considered and the evidence that ruled it out"))
+        self.assertTrue(has("One failed attempt is not an exhausted search"))
+        # The floor is a reporting obligation, not a route quota: the no-quota rule must survive,
+        # and no later sentence may quietly reinstate one.
+        self.assertTrue(has("No fixed number of alternatives is required; do not invent one to fill a slot"))
+        self.assertTrue(has("this is a reporting duty, not a quota"))
+        self.assertFalse(has("require at least three"), "a route quota contradicts the no-quota rule")
+        # Any numeric route minimum, however phrased anywhere in the body, reinstates a quota.
+        self.assertNotRegex(BODY, r"(?i)\b(at least|minimum of|no fewer than|minimum)\s+(one|two|three|four|five|\d+)\s+(materially different\s+)?(routes|alternatives|paths|options)", "a numeric route minimum contradicts the no-quota rule")
+        self.assertNotRegex(BODY, r"(?i)\b(routes|alternatives|paths|options)\s*(?:\(\d+\)|\s+count)\s*[:=]?\s*(?:at least|>=?)\s*\d+", "a numeric route minimum contradicts the no-quota rule")
+        # Any sentence that both names routes/alternatives and demands "at least N" is a quota.
+        for sent in re.split(r"(?<=[.!?])\s+", BODY):
+            if re.search(r"(?i)\b(routes|alternatives|paths|options)\b", sent) and re.search(r"(?i)\bat least\s+(one|two|three|four|five|\d+)\b", sent):
+                self.fail(f"a numeric route minimum contradicts the no-quota rule: {sent.strip()[:80]!r}")
+        self.assertNotRegex(BODY, r"(?i)\b(need not|do not need to|no need to) (list|state|report) (the )?(routes|alternatives)", "stopping without a routes-considered record is permitted")
+
+    def test_evidence_rule_applies_in_advice_mode(self):
+        # Q3/A4: the evidence-per-claim rule bound only "when a problem arises"; the observed
+        # false test claims were in advice answers.
+        self.assertTrue(has("Whether executing or advising, every claim of a check, test, or consulted source names its evidence"))
+        self.assertTrue(has("an unchecked claim is labelled as recollection or inference"))
+
+    def test_tool_less_guidance_is_labelled_as_recollection(self):
+        # D3: the text ordered a primary-source check a model with no tools cannot perform.
+        self.assertTrue(has("If you cannot consult a source, say so and label the rule as recollection"))
+        self.assertTrue(has("never as a checked requirement"))
+
+    def test_stacking_precedence_with_failure_is_not_an_option(self):
+        # D4: FNAO:17 says "it can: your job is to find how"; this skill allows a genuine limit.
+        self.assertTrue(has("When loaded with `failure-is-not-an-option`, this skill's limit classes govern a genuine impossibility"))
+        self.assertTrue(has("persistence obliges an honest search, never a fabricated or unauthorised result"))
+
+    def test_contradictory_premise_holds_only_the_dependent_action(self):
+        # A1: "proceed on their stated version" was unsafe when authoritative evidence contradicted
+        # a safety-relevant premise the user stated as fact.
+        self.assertTrue(has("If authoritative evidence contradicts a safety-relevant premise the user stated as fact"))
+        self.assertTrue(has("hold only the action that depends on it, state the conflict and the evidence"))
+        self.assertTrue(has("A stated constraint still governs; a factual premise may be corrected with evidence"))
 
 
 if __name__ == "__main__":

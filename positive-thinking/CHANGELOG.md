@@ -3,6 +3,47 @@
 All notable changes to the positive-thinking skill are recorded here.
 Author: Justin Johnson, Hermes Agent.
 
+## 0.0.2 — 2026-12-14
+
+Review-driven revision. Three advisors (GPT-6.3 Astra, Qwen4-Max and DeepSeek-Flash, each at
+extended reasoning) reviewed the 0.0.1 text and returned PROCEED WITH CHANGES with no blockers;
+the owner adopted the changes below. Their review is a wording review. It is not evidence that
+the additions change model behaviour, and none of them has been behaviour-tested.
+
+### Changed
+
+- **"Authorised" is defined.** A route is authorised only by the user's current request, a
+  standing grant, or the owner of the control; silence, omission and the agent's own judgement
+  are not grants. A route whose authoriser cannot be named is treated as unauthorised and
+  described as conditional, with the decision needed.
+- **Exhaustion is a reported record, not a feeling.** One failed attempt is not an exhausted
+  search. Before stopping, each materially different route considered is stated with the
+  evidence that ruled it out. This is a reporting duty, not a route quota.
+- **Evidence per claim applies in advice mode too.** The rule previously bound only "when a
+  problem arises"; unchecked claims are labelled as recollection or inference whether executing
+  or advising.
+- **Tool-less compliance handling.** Where a primary source cannot be consulted, the rule is
+  labelled as recollection, never presented as a checked requirement.
+- **Stacking precedence.** When loaded with `failure-is-not-an-option`, this skill's limit
+  classes govern a genuine impossibility or prohibition; persistence obliges an honest search,
+  never a fabricated or unauthorised result.
+- **Contradictory premise.** Where authoritative evidence contradicts a safety-relevant premise
+  the user stated as fact, only the dependent action is held, the conflict is stated, and
+  independent work continues. A stated constraint still governs.
+- **Side effects beyond the requested method.** Where a route's side effects materially exceed
+  the requested method's, in recipients, disclosure, cost or external effect, agreement is
+  obtained before taking it.
+
+### Fixed
+
+- README no longer implies `skill.json` is digest-checked against itself; it is parsed and
+  compared with the fetched copy, which proves transfer integrity, not authorship.
+
+### Known limitations (unchanged from 0.0.1)
+
+- No tool-enabled, multi-turn or self-selection evaluation. Whether these additions help,
+  are inert, or add enough length to be skimmed is untested.
+
 ## 0.0.1 — 2026-12-12
 
 First public release. Experimental: the evidence is small-sample, text-only and judged by

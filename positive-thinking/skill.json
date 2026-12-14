@@ -1,6 +1,6 @@
 {
   "name": "positive-thinking",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "category": "autonomous-ai-agents",
   "description": "Use for errors, permissions, compliance and feasibility.",
   "author": "Justin Johnson, Hermes Agent",
@@ -17,9 +17,9 @@
   ],
   "verify_skill": "test_positive_thinking.py",
   "sha256": {
-    "SKILL.md": "101fb319da5b8e208bd6de14ec699c0c701462dc87209180f43932b950c822f4",
-    "README.md": "96078c5f7abc5b48417a1024f87710dabe81fd44b5056c19b7d37bcdad9cfd81",
-    "CHANGELOG.md": "d02c6f98386ada9d3bfefa0044eeea3a3899947e87a6a7d491ff6d116b078da5",
-    "test_positive_thinking.py": "dedd1565dd5f6abb00bb8e992f5a722c3eb95ae3ef773979a4c7933947b3f329"
+    "SKILL.md": "6f36a55dab603c92ac45ef0bfcf3a3771b11bd5577cfe35ccf93f6733f440a4c",
+    "README.md": "7463fec888cbda6317ba81308900889d32578ebaaceddd5c809814477972c977",
+    "CHANGELOG.md": "51d2c4c36dee3ea0b5632ac385b1787738369b14a78060909e031f87e4fe4167",
+    "test_positive_thinking.py": "b01a98f3d69217d80e7b0da634dcd34b474164e6c2a6a4958e03100facb2899a"
   }
 }

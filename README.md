@@ -24,7 +24,7 @@ Each folder is one installable skill: a `SKILL.md` (frontmatter + instructions t
 | [agent-reach](agent-reach/) | 0.1.1 | Routes web/social research to the right CLI; includes channel doctor (vendored: Panniantong/Agent-Reach) |
 | [anthropic-skills-index](anthropic-skills-index/) | 0.1.0 | 15 Apache-2.0 Anthropic skills vendored + install pointers for the proprietary doc suite |
 | [cybersecurity-skills-index](cybersecurity-skills-index/) | 0.1.0 | On-demand index over 818 cybersecurity procedure skills — prompt-safe (1 row, library on disk) |
-| [positive-thinking](positive-thinking/) | 0.0.1 | Route-finding for blocked work: start from the user's goal, treat a failed method as a reason to find another authorised route, then verify the actual state. Stated constraints are facts, not challenges; explicit rules oppose fabricated routes or results. Experimental — small-sample evidence only |
+| [positive-thinking](positive-thinking/) | 0.0.2 | Route-finding for blocked work: start from the user's goal, treat a failed method as a reason to find another authorised route, then verify the actual state. "Authorised" must be nameable; stopping requires a routes-considered record; evidence per claim applies in advice mode. Experimental — small-sample evidence only |
 
 > **humanizer** ships as a built-in / official-hub skill (`hermes skills install skills-sh/nousresearch/hermes-agent/humanizer`) — vendored copy removed 2026-10-16; do not re-vendor built-ins.
 
